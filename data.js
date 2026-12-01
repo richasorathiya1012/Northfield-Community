@@ -193,3 +193,52 @@ HUB.buildEvents = function () {
 };
 HUB.events = HUB.buildEvents();
 HUB.eventById = function (id) { return HUB.events.find(function (e) { return e.id === id; }); };
+
+/* ===== Noticeboard redesign additions ===== */
+HUB.paper = { mental: "mind", active: "move", family: "family", older: "older", money: "money" };
+
+/* Needs-first wayfinding: everyday phrases mapped to services */
+HUB.needs = [
+  { id: "company", label: "I'd like some company", sub: "Friendly groups, cafés and drop-ins", paper: "older",
+    services: ["talking-space", "memory-cafe", "carers-coffee", "health-walks", "digital-buddies", "warm-space"] },
+  { id: "move", label: "I want to move more", sub: "Gentle walks, seated exercise, running", paper: "move",
+    services: ["health-walks", "chair-exercise", "c25k"] },
+  { id: "mind", label: "My mind feels heavy", sub: "Someone to talk to, calm skills, grief support", paper: "mind",
+    services: ["talking-space", "mindful", "coaching", "bereavement"] },
+  { id: "money", label: "Money is on my mind", sub: "Debt, bills, benefits, warmth, work", paper: "money",
+    services: ["money-advice", "warm-space", "job-cafe"] },
+  { id: "kids", label: "I've got children", sub: "Play, parenting, young carers", paper: "family",
+    services: ["stay-play", "parenting", "young-carers"] },
+  { id: "caring", label: "I look after someone", sub: "Support and a break for carers", paper: "older",
+    services: ["carers-coffee", "memory-cafe", "young-carers", "coaching"] },
+  { id: "online", label: "I want help getting online", sub: "Phones, tablets, forms, video calls", paper: "family",
+    services: ["digital-buddies", "job-cafe"] }
+];
+HUB.needById = function (id) { return HUB.needs.find(function (n) { return n.id === id; }); };
+
+/* Access and sensory information for each venue */
+HUB.venueInfo = {
+  hub:     { stepFree: "Step-free entrance", loop: "Hearing loop", toilet: "Accessible toilet", noise: "Can be busy at lunchtime; quiet room available", travel: "Buses 4 and 12 stop 2 minutes away" },
+  library: { stepFree: "Step-free entrance", loop: "Hearing loop", toilet: "Accessible toilet", noise: "Usually quiet", travel: "Free parking for 2 hours" },
+  park:    { stepFree: "Flat, smooth paths", loop: null, toilet: "Toilets in the café", noise: "Outdoors", travel: "Car park by the café; bus 12" },
+  stannes: { stepFree: "Ramp at the side door", loop: null, toilet: "Accessible toilet", noise: "Can be lively", travel: "Small car park; bus 4" },
+  online:  { stepFree: null, loop: "Live captions on", toilet: null, noise: "From your own home", travel: "We can lend you a tablet" }
+};
+
+/* "Your first visit" guides — what happens, step by step */
+HUB.firstVisit = {
+  "talking-space": ["Come to the Hub reception on Market Street.", "Say you are here for Talking Space. You do not need to give your full name.", "A trained listener will take you to a quiet room. You choose what to talk about.", "Stay as long as you like, up to about 45 minutes. You can leave at any time."],
+  "health-walks": ["Meet at the park café 10 minutes before the start.", "Look for the walk leader in a yellow Hub jacket. They will ask for your first name.", "The walk is flat and about 45 minutes. The leader stays at the back, so nobody is left behind.", "Afterwards, most people stay for a cup of tea in the café. This is optional."],
+  "stay-play": ["Come to the ground floor of Northfield Library.", "Sign in on the sheet at the door. Bring your child's red book if you have it.", "There are toys, songs and a story at the end. A cuppa is free for adults.", "Arrive and leave when it suits you and your child."],
+  "memory-cafe": ["Come to the library meeting room. The door is signed from the entrance.", "A volunteer will greet you both and find you a table.", "There is tea, cake, music and gentle activities. Nobody has to join in.", "Carers can talk to an adviser in a quiet corner if they wish."],
+  "money-advice": ["Phone us to book a 45-minute appointment.", "Bring any letters or bills you are worried about, if you can.", "You will meet a trained adviser in a private room.", "You leave with a written list of next steps."],
+  "mindful": ["Book a place. We email you a video link the day before.", "Join from a phone, tablet or computer. Your camera can stay off.", "A trainer leads a calm 45-minute session. You will not be asked to speak.", "Each week builds on the last, but you can join at any point."]
+};
+HUB.firstVisitFor = function (s) {
+  return HUB.firstVisit[s.id] || [
+    "Come to " + HUB.venues[s.where].split(",")[0] + ". Say you are here for " + s.name + ".",
+    "A member of the team will welcome you and show you where to go.",
+    "It runs " + s.when.charAt(0).toLowerCase() + s.when.slice(1) + ".",
+    "You can leave at any time. Tea and coffee are free."
+  ];
+};
