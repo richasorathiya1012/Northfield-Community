@@ -3,96 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Find a service – Northfield Wellbeing Hub</title>
-<meta name="description" content="Directory of local health and wellbeing services.">
+<title>Find support – Northfield Wellbeing Hub</title>
+<meta name="description" content="All Hub services.">
 <link rel="stylesheet" href="css/styles.css">
 <script src="js/data.js" defer></script>
 <script src="js/main.js" defer></script>
 </head>
 <body data-page="services">
 <a class="skip-link" href="#main">Skip to main content</a>
-<div class="proto-note" role="note"><div class="container">Student prototype: services, people and phone numbers are fictional. No real bookings or messages are sent.</div></div>
-<div class="util-bar">
-  <div class="container">
-    <p style="margin:0">Need to talk now? Call <a href="tel:01632960123"><strong>01632 960 123</strong></a></p>
-    <div class="util-controls" role="group" aria-label="Display settings">
-      <span>Text size:</span>
+
+<header class="site-header">
+  <div class="proto-note" role="note"><div class="container">Student prototype<span class="long">. Services, people and phone numbers are made up, and nothing you enter is sent anywhere</span><span class="short">: made-up content, nothing is sent</span>.</div></div>
+  <div class="util-bar"><div class="container">
+    <p style="margin:0"><span class="long">Talk to a person: </span><span class="short">Call </span><a href="tel:01632960123"><strong>01632 960 123</strong></a><span class="long">, weekdays 9am to 5pm</span></p>
+    <div class="util-controls" role="group" aria-label="Reading settings">
+      <button type="button" class="util-btn" data-read-aloud aria-pressed="false" hidden>Listen<span class="long"> to this page</span></button>
+      <span aria-hidden="true">Text</span>
       <button type="button" class="util-btn" data-text-size="normal" aria-pressed="true"><span aria-hidden="true">A</span><span class="visually-hidden">Normal text size</span></button>
-      <button type="button" class="util-btn" data-text-size="lg" aria-pressed="false" style="font-size:1.1rem"><span aria-hidden="true">A+</span><span class="visually-hidden">Large text size</span></button>
-      <button type="button" class="util-btn" data-text-size="xl" aria-pressed="false" style="font-size:1.25rem"><span aria-hidden="true">A++</span><span class="visually-hidden">Extra large text size</span></button>
-      <button type="button" class="util-btn" data-contrast aria-pressed="false">High contrast</button>
+      <button type="button" class="util-btn" data-text-size="lg" aria-pressed="false" style="font-size:1.1rem"><span aria-hidden="true">A+</span><span class="visually-hidden">Large text</span></button>
+      <button type="button" class="util-btn" data-text-size="xl" aria-pressed="false" style="font-size:1.25rem"><span aria-hidden="true">A++</span><span class="visually-hidden">Extra large text</span></button>
+      <button type="button" class="util-btn" data-contrast aria-pressed="false"><span class="long">High contrast</span><span class="short">Contrast</span></button>
+    </div>
+  </div></div>
+  <div class="container header-inner">
+    <a class="logo" href="index.html"><svg width="40" height="44" viewBox="0 0 40 44" aria-hidden="true" focusable="false">
+<rect x="4" y="8" width="32" height="32" fill="#fff3a8" stroke="#1b1e2e" stroke-width="2" transform="rotate(-4 20 24)"/>
+<path d="M11 22h18M11 28h14M11 34h10" stroke="#1f3a93" stroke-width="2.4" stroke-linecap="round" transform="rotate(-4 20 24)"/>
+<circle cx="20" cy="9" r="6" fill="#d7263d" stroke="#1b1e2e" stroke-width="1.5"/></svg><span><span class="word">the Hub</span><small>Northfield Community Wellbeing Hub</small></span></a>
+    <div class="header-tools">
+      <a class="tabs-link" href="tabs.html">My tabs <span class="count" data-tabs-count aria-hidden="true">0</span></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
     </div>
   </div>
-</div>
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
-<circle cx="22" cy="22" r="21" fill="#0b5d5b"/><path d="M22 33s-10-6.2-10-13a5.6 5.6 0 0 1 10-3.4A5.6 5.6 0 0 1 32 20c0 6.8-10 13-10 13z" fill="#f6c453"/></svg><span>Northfield Wellbeing Hub<small>Community support for everyone</small></span></a>
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
-  </div>
-  <nav id="primary-nav" class="primary-nav" aria-label="Main">
-    <ul>
-<li><a href="index.html">Home</a></li>
-<li><a href="services.html" aria-current="page">Find a service</a></li>
-<li><a href="events.html">What's on</a></li>
-<li><a href="book.html">Book a place</a></li>
-<li><a href="news.html">News and stories</a></li>
-<li><a href="contact.html">Contact and help</a></li>
-    </ul>
-  </nav>
+  <nav id="primary-nav" class="primary-nav" aria-label="Main"><ul>
+<li><a href="index.html"><span>Home</span></a></li>
+<li><a href="services.html" aria-current="page"><span>Find support</span></a></li>
+<li><a href="events.html"><span>What's on</span></a></li>
+<li><a href="news.html"><span>Noticeboard</span></a></li>
+<li><a href="contact.html"><span>Talk to us</span></a></li>
+  </ul></nav>
 </header>
-<nav class="breadcrumbs container" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li>Find a service</li></ol></nav>
+<nav class="breadcrumbs container" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li>Find support</li></ol></nav>
 <main id="main" tabindex="-1">
 
 <div class="container">
   <div class="page-head">
-    <h1>Find a service</h1>
-    <p class="lead">Services are grouped by type. Open a group to see what is available, or search for what you need.</p>
+    <h1>Find support</h1>
+    <p class="lead">Every service is filed in a drawer by type. Open a drawer, or search for what you need. Each card tells you what happens on your first visit.</p>
   </div>
-  <form class="toolbar" id="service-filter" role="search" aria-label="Filter services">
-    <div class="field">
-      <label for="service-search">Search services</label>
-      <span class="hint" id="search-hint">For example: walking, debt, baby, dementia, lonely</span>
-      <input type="search" id="service-search" aria-describedby="search-hint" autocomplete="off">
-    </div>
-    <div class="field">
-      <label for="service-cat">Type of service</label>
-      <select id="service-cat">
-        <option value="all">All types</option>
-        <option value="mental">Mental health and wellbeing</option>
-        <option value="active">Physical activity</option>
-        <option value="family">Family and young people</option>
-        <option value="older">Older people and carers</option>
-        <option value="money">Money, housing and work</option>
-      </select>
-    </div>
+  <form class="toolbar" id="service-filter" role="search" aria-label="Filter support">
+    <div class="field"><label for="service-search">Search</label><span class="hint" id="sh">For example: walking, debt, baby, lonely, dementia</span><input type="search" id="service-search" aria-describedby="sh" autocomplete="off"></div>
+    <div class="field"><label for="service-cat">Type of support</label><select id="service-cat"><option value="all">All types</option><option value="mental">Mental health and wellbeing</option><option value="active">Physical activity</option><option value="family">Family and young people</option><option value="older">Older people and carers</option><option value="money">Money, housing and work</option></select></div>
   </form>
-  <p class="result-count" id="service-count" role="status" aria-live="polite"></p>
-  <div class="acc-tools"><button type="button" class="btn-link" data-toggle-all>Open all sections</button></div>
-  <div class="accordion" id="service-accordion"></div>
-  <div class="panel" style="margin-top:2rem"><h2 style="font-size:1.3rem">Not sure what you need?</h2>
-    <p style="margin:0">Call us on <a href="tel:01632960123">01632 960 123</a> or <a href="contact.html">send us a message</a>. We will help you find the right support.</p></div>
+  <p class="result-count" id="service-count" role="status"></p>
+  <div class="acc-tools"><button type="button" class="btn-quiet" data-toggle-all>Open all drawers</button></div>
+  <div class="drawer" id="service-drawer"></div>
 </div>
 
 </main>
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <section aria-labelledby="f-visit"><h2 id="f-visit">Visit us</h2>
-        <p>The Hub, 12 Market Street<br>Northfield NF1 2AB</p>
-        <p>Monday to Friday, 9am to 5pm<br>Saturday, 10am to 1pm</p></section>
-      <section aria-labelledby="f-contact"><h2 id="f-contact">Contact</h2>
-        <ul><li>Phone: <a href="tel:01632960123">01632 960 123</a></li>
-        <li>Email: <a href="mailto:hello@northfield-hub.example">hello@northfield-hub.example</a></li>
-        <li><a href="contact.html#accessibility">Accessibility statement</a></li></ul></section>
-      <section aria-labelledby="f-urgent"><h2 id="f-urgent">Urgent help</h2>
-        <ul><li>Emergency: call <strong>999</strong></li>
-        <li>NHS 111 (urgent, not an emergency): call <strong>111</strong></li>
-        <li>Samaritans (24 hours, free): call <strong>116 123</strong></li></ul></section>
-    </div>
-    <p class="footer-small">Run by Northfield Borough Council with local partners (fictional). &copy; <span id="year">2026</span> Northfield Community Wellbeing Hub.</p>
+<aside class="help-now" aria-label="Urgent help">
+  <button type="button" aria-expanded="false" aria-controls="help-panel">Need help now?</button>
+  <div class="help-panel" id="help-panel" hidden>
+    <h2 tabindex="-1">If you need help now</h2>
+    <ul><li>If a life is at risk, call <strong>999</strong>.</li>
+    <li>Urgent but not an emergency: call <strong>NHS 111</strong>, or 111 and choose the mental health option.</li>
+    <li>To talk any time, day or night: Samaritans, free on <strong>116 123</strong>.</li>
+    <li>If you would rather text: text <strong>SHOUT</strong> to <strong>85258</strong>.</li></ul>
+    <p style="margin:0">The Hub is not an emergency service.</p>
   </div>
-</footer>
-<noscript><p class="container panel">Some parts of this prototype (the service list, calendar and booking form) need JavaScript. Please call 01632 960 123 for help.</p></noscript>
+</aside>
+<div id="announcer" class="visually-hidden" aria-live="polite"></div>
+<footer class="site-footer"><div class="container">
+  <div class="footer-grid">
+    <section aria-labelledby="f1"><h2 id="f1">Visit the Hub</h2><p>12 Market Street, Northfield NF1 2AB</p><p>Monday to Friday, 9am to 5pm<br>Saturday, 10am to 1pm</p></section>
+    <section aria-labelledby="f2"><h2 id="f2">Get in touch</h2><ul><li>Phone: <a href="tel:01632960123">01632 960 123</a></li><li>Text relay: 18001 01632 960 123</li><li>Email: <a href="mailto:hello@northfield-hub.example">hello@northfield-hub.example</a></li></ul></section>
+    <section aria-labelledby="f3"><h2 id="f3">About this website</h2><ul><li><a href="contact.html#accessibility">Accessibility statement</a></li><li><a href="contact.html#privacy">How we use your information</a></li><li><a href="tabs.html">My tabs</a></li></ul></section>
+  </div>
+  <p class="footer-small">Run by Northfield Borough Council with local charities (fictional). &copy; <span id="year">2026</span></p>
+</div></footer>
+<noscript><p class="container panel">Parts of this prototype need JavaScript. Please call 01632 960 123 and we will help you.</p></noscript>
 </body>
 </html>
