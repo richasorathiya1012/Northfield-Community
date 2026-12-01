@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's on – Northfield Wellbeing Hub</title>
+<meta name="description" content="Calendar of community workshops and activities.">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/data.js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body data-page="events">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="proto-note" role="note"><div class="container">Student prototype: services, people and phone numbers are fictional. No real bookings or messages are sent.</div></div>
+<div class="util-bar">
+  <div class="container">
+    <p style="margin:0">Need to talk now? Call <a href="tel:01632960123"><strong>01632 960 123</strong></a></p>
+    <div class="util-controls" role="group" aria-label="Display settings">
+      <span>Text size:</span>
+      <button type="button" class="util-btn" data-text-size="normal" aria-pressed="true"><span aria-hidden="true">A</span><span class="visually-hidden">Normal text size</span></button>
+      <button type="button" class="util-btn" data-text-size="lg" aria-pressed="false" style="font-size:1.1rem"><span aria-hidden="true">A+</span><span class="visually-hidden">Large text size</span></button>
+      <button type="button" class="util-btn" data-text-size="xl" aria-pressed="false" style="font-size:1.25rem"><span aria-hidden="true">A++</span><span class="visually-hidden">Extra large text size</span></button>
+      <button type="button" class="util-btn" data-contrast aria-pressed="false">High contrast</button>
+    </div>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+<circle cx="22" cy="22" r="21" fill="#0b5d5b"/><path d="M22 33s-10-6.2-10-13a5.6 5.6 0 0 1 10-3.4A5.6 5.6 0 0 1 32 20c0 6.8-10 13-10 13z" fill="#f6c453"/></svg><span>Northfield Wellbeing Hub<small>Community support for everyone</small></span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+  </div>
+  <nav id="primary-nav" class="primary-nav" aria-label="Main">
+    <ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="services.html">Find a service</a></li>
+<li><a href="events.html" aria-current="page">What's on</a></li>
+<li><a href="book.html">Book a place</a></li>
+<li><a href="news.html">News and stories</a></li>
+<li><a href="contact.html">Contact and help</a></li>
+    </ul>
+  </nav>
+</header>
+<nav class="breadcrumbs container" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li>What's on</li></ol></nav>
+<main id="main" tabindex="-1">
+
+<div class="container">
+  <div class="page-head">
+    <h1>What's on</h1>
+    <p class="lead">Groups, classes and workshops at the Hub and around Northfield. Most are free. Choose an event to book a place.</p>
+  </div>
+  <div id="events-app">
+    <div class="toolbar">
+      <div class="field">
+        <label for="event-cat">Type of event</label>
+        <select id="event-cat">
+          <option value="all">All types</option>
+          <option value="mental">Mental health and wellbeing</option>
+          <option value="active">Physical activity</option>
+          <option value="family">Family and young people</option>
+          <option value="older">Older people and carers</option>
+          <option value="money">Money, housing and work</option>
+        </select>
+      </div>
+      <div role="group" aria-label="How to show events">
+        <span class="label" aria-hidden="true">Show as</span>
+        <div class="seg"><button type="button" data-view="list" aria-pressed="true">List</button><button type="button" data-view="calendar" aria-pressed="false">Calendar</button></div>
+      </div>
+    </div>
+    <p class="panel" id="service-note" hidden></p>
+    <div id="list-view">
+      <p class="result-count" id="event-count" role="status" aria-live="polite"></p>
+      <div id="event-list"></div>
+    </div>
+    <div id="cal-view" hidden>
+      <div class="cal-layout">
+        <div class="cal-wrap">
+          <div class="cal-head">
+            <button type="button" class="cal-nav" id="cal-prev"><span aria-hidden="true">&larr;</span><span class="visually-hidden">Previous month</span></button>
+            <h2 id="cal-title" aria-live="polite"></h2>
+            <button type="button" class="cal-nav" id="cal-next"><span aria-hidden="true">&rarr;</span><span class="visually-hidden">Next month</span></button>
+          </div>
+          <table class="cal" aria-labelledby="cal-title">
+            <thead><tr><th scope="col" abbr="Monday">Mon</th><th scope="col" abbr="Tuesday">Tue</th><th scope="col" abbr="Wednesday">Wed</th><th scope="col" abbr="Thursday">Thu</th><th scope="col" abbr="Friday">Fri</th><th scope="col" abbr="Saturday">Sat</th><th scope="col" abbr="Sunday">Sun</th></tr></thead>
+            <tbody id="cal-body"></tbody>
+          </table>
+          <p class="cal-key"><span class="k-ev">Has events</span><span class="k-today">Today</span></p>
+          <p class="hint" style="margin-top:.5rem">Keyboard: use the arrow keys to move between days, then press Enter.</p>
+        </div>
+        <div id="day-events" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <section aria-labelledby="f-visit"><h2 id="f-visit">Visit us</h2>
+        <p>The Hub, 12 Market Street<br>Northfield NF1 2AB</p>
+        <p>Monday to Friday, 9am to 5pm<br>Saturday, 10am to 1pm</p></section>
+      <section aria-labelledby="f-contact"><h2 id="f-contact">Contact</h2>
+        <ul><li>Phone: <a href="tel:01632960123">01632 960 123</a></li>
+        <li>Email: <a href="mailto:hello@northfield-hub.example">hello@northfield-hub.example</a></li>
+        <li><a href="contact.html#accessibility">Accessibility statement</a></li></ul></section>
+      <section aria-labelledby="f-urgent"><h2 id="f-urgent">Urgent help</h2>
+        <ul><li>Emergency: call <strong>999</strong></li>
+        <li>NHS 111 (urgent, not an emergency): call <strong>111</strong></li>
+        <li>Samaritans (24 hours, free): call <strong>116 123</strong></li></ul></section>
+    </div>
+    <p class="footer-small">Run by Northfield Borough Council with local partners (fictional). &copy; <span id="year">2026</span> Northfield Community Wellbeing Hub.</p>
+  </div>
+</footer>
+<noscript><p class="container panel">Some parts of this prototype (the service list, calendar and booking form) need JavaScript. Please call 01632 960 123 for help.</p></noscript>
+</body>
+</html>
