@@ -1,86 +1,276 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Find support – Northfield Wellbeing Hub</title>
-<meta name="description" content="All Hub services.">
-<link rel="stylesheet" href="css/styles.css">
-<script src="js/data.js" defer></script>
-<script src="js/main.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find support – Northfield Wellbeing Hub</title>
+  <meta name="description" content="All the support offered by the Northfield Wellbeing Hub.">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="services">
-<a class="skip-link" href="#main">Skip to main content</a>
+<body>
+  <!-- Lets keyboard users jump past the menu -->
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-<header class="site-header">
-  <div class="proto-note" role="note"><div class="container">Student prototype<span class="long">. Services, people and phone numbers are made up, and nothing you enter is sent anywhere</span><span class="short">: made-up content, nothing is sent</span>.</div></div>
-  <div class="util-bar"><div class="container">
-    <p style="margin:0"><span class="long">Talk to a person: </span><span class="short">Call </span><a href="tel:01632960123"><strong>01632 960 123</strong></a><span class="long">, weekdays 9am to 5pm</span></p>
-    <div class="util-controls" role="group" aria-label="Reading settings">
-      <button type="button" class="util-btn" data-read-aloud aria-pressed="false" hidden>Listen<span class="long"> to this page</span></button>
-      <span aria-hidden="true">Text</span>
-      <button type="button" class="util-btn" data-text-size="normal" aria-pressed="true"><span aria-hidden="true">A</span><span class="visually-hidden">Normal text size</span></button>
-      <button type="button" class="util-btn" data-text-size="lg" aria-pressed="false" style="font-size:1.1rem"><span aria-hidden="true">A+</span><span class="visually-hidden">Large text</span></button>
-      <button type="button" class="util-btn" data-text-size="xl" aria-pressed="false" style="font-size:1.25rem"><span aria-hidden="true">A++</span><span class="visually-hidden">Extra large text</span></button>
-      <button type="button" class="util-btn" data-contrast aria-pressed="false"><span class="long">High contrast</span><span class="short">Contrast</span></button>
-    </div>
-  </div></div>
-  <div class="container header-inner">
-    <a class="logo" href="index.html"><svg width="40" height="44" viewBox="0 0 40 44" aria-hidden="true" focusable="false">
-<rect x="4" y="8" width="32" height="32" fill="#fff3a8" stroke="#1b1e2e" stroke-width="2" transform="rotate(-4 20 24)"/>
-<path d="M11 22h18M11 28h14M11 34h10" stroke="#1f3a93" stroke-width="2.4" stroke-linecap="round" transform="rotate(-4 20 24)"/>
-<circle cx="20" cy="9" r="6" fill="#d7263d" stroke="#1b1e2e" stroke-width="1.5"/></svg><span><span class="word">the Hub</span><small>Northfield Community Wellbeing Hub</small></span></a>
-    <div class="header-tools">
-      <a class="tabs-link" href="tabs.html">My tabs <span class="count" data-tabs-count aria-hidden="true">0</span></a>
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+  <!-- ===== Top bar: phone number and reading settings ===== -->
+  <div class="top-bar">
+    <div class="container">
+      <p>Talk to a person: <a href="tel:01632960123"><strong>01632 960 123</strong></a>, weekdays 9am to 5pm</p>
+      <div>
+        <button type="button" class="setting-btn" id="big-text-btn" aria-pressed="false">Bigger text</button>
+        <button type="button" class="setting-btn" id="contrast-btn" aria-pressed="false">High contrast</button>
+      </div>
     </div>
   </div>
-  <nav id="primary-nav" class="primary-nav" aria-label="Main"><ul>
-<li><a href="index.html"><span>Home</span></a></li>
-<li><a href="services.html" aria-current="page"><span>Find support</span></a></li>
-<li><a href="events.html"><span>What's on</span></a></li>
-<li><a href="news.html"><span>Noticeboard</span></a></li>
-<li><a href="contact.html"><span>Talk to us</span></a></li>
-  </ul></nav>
-</header>
-<nav class="breadcrumbs container" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li>Find support</li></ol></nav>
-<main id="main" tabindex="-1">
 
-<div class="container">
-  <div class="page-head">
-    <h1>Find support</h1>
-    <p class="lead">Every service is filed in a drawer by type. Open a drawer, or search for what you need. Each card tells you what happens on your first visit.</p>
-  </div>
-  <form class="toolbar" id="service-filter" role="search" aria-label="Filter support">
-    <div class="field"><label for="service-search">Search</label><span class="hint" id="sh">For example: walking, debt, baby, lonely, dementia</span><input type="search" id="service-search" aria-describedby="sh" autocomplete="off"></div>
-    <div class="field"><label for="service-cat">Type of support</label><select id="service-cat"><option value="all">All types</option><option value="mental">Mental health and wellbeing</option><option value="active">Physical activity</option><option value="family">Family and young people</option><option value="older">Older people and carers</option><option value="money">Money, housing and work</option></select></div>
-  </form>
-  <p class="result-count" id="service-count" role="status"></p>
-  <div class="acc-tools"><button type="button" class="btn-quiet" data-toggle-all>Open all drawers</button></div>
-  <div class="drawer" id="service-drawer"></div>
-</div>
+  <!-- ===== Header: logo and menu ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">the Hub <span>Northfield Community Wellbeing Hub</span></a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    </div>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html" aria-current="page">Find support</a></li>
+        <li><a href="events.html">What's on</a></li>
+        <li><a href="book.html">Book a place</a></li>
+        <li><a href="news.html">Noticeboard</a></li>
+        <li><a href="contact.html">Talk to us</a></li>
+      </ul>
+    </nav>
+  </header>
 
-</main>
-<aside class="help-now" aria-label="Urgent help">
-  <button type="button" aria-expanded="false" aria-controls="help-panel">Need help now?</button>
-  <div class="help-panel" id="help-panel" hidden>
-    <h2 tabindex="-1">If you need help now</h2>
-    <ul><li>If a life is at risk, call <strong>999</strong>.</li>
-    <li>Urgent but not an emergency: call <strong>NHS 111</strong>, or 111 and choose the mental health option.</li>
-    <li>To talk any time, day or night: Samaritans, free on <strong>116 123</strong>.</li>
-    <li>If you would rather text: text <strong>SHOUT</strong> to <strong>85258</strong>.</li></ul>
-    <p style="margin:0">The Hub is not an emergency service.</p>
-  </div>
-</aside>
-<div id="announcer" class="visually-hidden" aria-live="polite"></div>
-<footer class="site-footer"><div class="container">
-  <div class="footer-grid">
-    <section aria-labelledby="f1"><h2 id="f1">Visit the Hub</h2><p>12 Market Street, Northfield NF1 2AB</p><p>Monday to Friday, 9am to 5pm<br>Saturday, 10am to 1pm</p></section>
-    <section aria-labelledby="f2"><h2 id="f2">Get in touch</h2><ul><li>Phone: <a href="tel:01632960123">01632 960 123</a></li><li>Text relay: 18001 01632 960 123</li><li>Email: <a href="mailto:hello@northfield-hub.example">hello@northfield-hub.example</a></li></ul></section>
-    <section aria-labelledby="f3"><h2 id="f3">About this website</h2><ul><li><a href="contact.html#accessibility">Accessibility statement</a></li><li><a href="contact.html#privacy">How we use your information</a></li><li><a href="tabs.html">My tabs</a></li></ul></section>
-  </div>
-  <p class="footer-small">Run by Northfield Borough Council with local charities (fictional). &copy; <span id="year">2026</span></p>
-</div></footer>
-<noscript><p class="container panel">Parts of this prototype need JavaScript. Please call 01632 960 123 and we will help you.</p></noscript>
+  <!-- ===== Main content: different on every page ===== -->
+  <main id="main">
+
+    <div class="container">
+      <h1 style="margin-top:1.5rem">Find support</h1>
+      <p>All our support is listed below by type. Each one tells you who it is for, when and where it runs, and how to join.</p>
+
+      <!-- A list of links that jump down the page (no JavaScript needed) -->
+      <nav class="panel" aria-labelledby="jump-title">
+        <h2 id="jump-title" style="font-size:1.2rem">Jump to</h2>
+        <ul>
+          <li><a href="#mind">Mental health and wellbeing</a></li>
+          <li><a href="#move">Physical activity</a></li>
+          <li><a href="#family">Family and young people</a></li>
+          <li><a href="#older">Older people and carers</a></li>
+          <li><a href="#money">Money, housing and work</a></li>
+        </ul>
+      </nav>
+
+      <!-- Mental health and wellbeing -->
+      <section id="mind" aria-labelledby="mind-title">
+        <h2 id="mind-title">Mental health and wellbeing</h2>
+        <article class="service mind">
+          <h3>Talking Space drop-in</h3>
+          <p>A friendly place to talk to a trained listener about anything on your mind.</p>
+          <p><strong>When:</strong> Tuesdays and Thursdays, 10am to 1pm</p>
+          <p><strong>Where:</strong> The Hub, 12 Market Street</p>
+          <p><strong>Cost and how to join:</strong> Free. Just turn up.</p>
+          <details>
+            <summary>What happens on your first visit</summary>
+            <ol>
+              <li>Come to the Hub reception.</li>
+              <li>Say you are here for Talking Space. You do not have to give your full name.</li>
+              <li>A trained listener takes you to a quiet room. You choose what to talk about.</li>
+              <li>Stay up to about 45 minutes. You can leave at any time.</li>
+            </ol>
+          </details>
+        </article>
+        <article class="service mind">
+          <h3>Mindful Mondays</h3>
+          <p>A gentle six-week online group to learn simple breathing and relaxation skills.</p>
+          <p><strong>When:</strong> Mondays, 6pm to 7pm</p>
+          <p><strong>Where:</strong> Online (we email you a link)</p>
+          <p><strong>Cost and how to join:</strong> Free. Book a place.</p>
+          <details>
+            <summary>What happens on your first visit</summary>
+            <ol>
+              <li>Book a place and we email you a video link the day before.</li>
+              <li>Join from a phone, tablet or computer. Your camera can stay off.</li>
+              <li>A trainer leads a calm session. You will not be asked to speak.</li>
+            </ol>
+          </details>
+        </article>
+        <article class="service mind">
+          <h3>Bereavement support group</h3>
+          <p>Meet other people who have lost someone close, with a trained volunteer.</p>
+          <p><strong>When:</strong> First Wednesday of the month, 2pm to 3:30pm</p>
+          <p><strong>Where:</strong> St Anne's Community Centre, Elm Grove</p>
+          <p><strong>Cost and how to join:</strong> Free. Call us before your first visit.</p>
+        </article>
+      </section>
+
+      <!-- Physical activity -->
+      <section id="move" aria-labelledby="move-title">
+        <h2 id="move-title">Physical activity</h2>
+        <article class="service move">
+          <h3>Health Walks</h3>
+          <p>Short, flat, friendly walks led by a walk leader. Go at your own pace.</p>
+          <p><strong>When:</strong> Wednesdays 10:30am and Saturdays 10am</p>
+          <p><strong>Where:</strong> Riverside Park (meet at the café)</p>
+          <p><strong>Cost and how to join:</strong> Free. Book a place.</p>
+          <details>
+            <summary>What happens on your first visit</summary>
+            <ol>
+              <li>Meet at the park café 10 minutes before the start.</li>
+              <li>Look for the walk leader in a yellow Hub jacket.</li>
+              <li>The walk is flat and about 45 minutes. The leader stays at the back so nobody is left behind.</li>
+            </ol>
+          </details>
+        </article>
+        <article class="service move">
+          <h3>Seated exercise class</h3>
+          <p>Fun, low-impact exercise done sitting on a chair. Good for balance and strength.</p>
+          <p><strong>When:</strong> Fridays, 11am to 12pm</p>
+          <p><strong>Where:</strong> St Anne's Community Centre, Elm Grove</p>
+          <p><strong>Cost and how to join:</strong> £2 (free if you get Pension Credit). Book a place.</p>
+        </article>
+        <article class="service move">
+          <h3>Beginners' running group</h3>
+          <p>A nine-week plan to go from walking to running 5 kilometres.</p>
+          <p><strong>When:</strong> Tuesdays, 6:30pm</p>
+          <p><strong>Where:</strong> Riverside Park</p>
+          <p><strong>Cost and how to join:</strong> Free. Book a place.</p>
+        </article>
+      </section>
+
+      <!-- Family and young people -->
+      <section id="family" aria-labelledby="family-title">
+        <h2 id="family-title">Family and young people</h2>
+        <article class="service family">
+          <h3>Stay and Play</h3>
+          <p>Play, songs and stories for children aged 0 to 5, with a cuppa for adults.</p>
+          <p><strong>When:</strong> Mondays and Thursdays, 9:30am to 11:30am</p>
+          <p><strong>Where:</strong> Northfield Library, Church Road</p>
+          <p><strong>Cost and how to join:</strong> Free. Just turn up.</p>
+          <details>
+            <summary>What happens on your first visit</summary>
+            <ol>
+              <li>Come to the ground floor of the library.</li>
+              <li>Sign in on the sheet at the door.</li>
+              <li>Arrive and leave when it suits you and your child.</li>
+            </ol>
+          </details>
+        </article>
+        <article class="service family">
+          <h3>Parenting Plus course</h3>
+          <p>An eight-week course with practical tips on routines, behaviour and staying calm.</p>
+          <p><strong>When:</strong> Wednesdays, 12:30pm to 2:30pm (crèche available)</p>
+          <p><strong>Where:</strong> The Hub, 12 Market Street</p>
+          <p><strong>Cost and how to join:</strong> Free. Book a place.</p>
+        </article>
+        <article class="service family">
+          <h3>Young Carers Club</h3>
+          <p>A break and some fun for young people aged 8 to 17 who look after someone at home.</p>
+          <p><strong>When:</strong> Fridays, 4pm to 6pm in term time</p>
+          <p><strong>Where:</strong> St Anne's Community Centre, Elm Grove</p>
+          <p><strong>Cost and how to join:</strong> Free. Call us to register.</p>
+        </article>
+      </section>
+
+      <!-- Older people and carers -->
+      <section id="older" aria-labelledby="older-title">
+        <h2 id="older-title">Older people and carers</h2>
+        <article class="service older">
+          <h3>Memory Café</h3>
+          <p>A relaxed café for people living with memory loss or dementia, and their carers.</p>
+          <p><strong>When:</strong> Second and fourth Tuesday, 2pm to 4pm</p>
+          <p><strong>Where:</strong> Northfield Library, Church Road</p>
+          <p><strong>Cost and how to join:</strong> Free. Just turn up.</p>
+          <details>
+            <summary>What happens on your first visit</summary>
+            <ol>
+              <li>Come to the library meeting room. It is signed from the entrance.</li>
+              <li>A volunteer greets you and finds you a table.</li>
+              <li>There is tea, cake and music. Nobody has to join in.</li>
+            </ol>
+          </details>
+        </article>
+        <article class="service older">
+          <h3>Digital Buddies</h3>
+          <p>Patient, one-to-one help with phones, tablets, email and online forms.</p>
+          <p><strong>When:</strong> Thursdays, 1pm to 3pm</p>
+          <p><strong>Where:</strong> Northfield Library, Church Road</p>
+          <p><strong>Cost and how to join:</strong> Free. Book a place. You can borrow a tablet.</p>
+        </article>
+        <article class="service older">
+          <h3>Carers' coffee morning</h3>
+          <p>Time for you, with other carers who understand.</p>
+          <p><strong>When:</strong> Last Friday of the month, 10am to 12pm</p>
+          <p><strong>Where:</strong> The Hub, 12 Market Street</p>
+          <p><strong>Cost and how to join:</strong> Free. Just turn up.</p>
+        </article>
+      </section>
+
+      <!-- Money, housing and work -->
+      <section id="money" aria-labelledby="money-title">
+        <h2 id="money-title">Money, housing and work</h2>
+        <article class="service money">
+          <h3>Money advice clinic</h3>
+          <p>Free, private advice on debt, bills and benefits from a trained adviser.</p>
+          <p><strong>When:</strong> Mondays and Wednesdays, 10am to 4pm</p>
+          <p><strong>Where:</strong> The Hub, 12 Market Street</p>
+          <p><strong>Cost and how to join:</strong> Free. Book an appointment by phone.</p>
+          <details>
+            <summary>What happens on your first visit</summary>
+            <ol>
+              <li>Phone us to book a 45-minute appointment.</li>
+              <li>Bring any letters or bills you are worried about.</li>
+              <li>You meet an adviser in a private room and leave with a list of next steps.</li>
+            </ol>
+          </details>
+        </article>
+        <article class="service money">
+          <h3>Warm Space</h3>
+          <p>A warm room with free hot drinks, plus help to lower your energy bills.</p>
+          <p><strong>When:</strong> Weekdays, 9am to 5pm (October to March)</p>
+          <p><strong>Where:</strong> The Hub, 12 Market Street</p>
+          <p><strong>Cost and how to join:</strong> Free. Just turn up.</p>
+        </article>
+        <article class="service money">
+          <h3>Jobs and Skills Café</h3>
+          <p>Help with CVs, job searching and finding courses.</p>
+          <p><strong>When:</strong> Tuesdays, 1pm to 3pm</p>
+          <p><strong>Where:</strong> Northfield Library, Church Road</p>
+          <p><strong>Cost and how to join:</strong> Free. Just turn up.</p>
+        </article>
+      </section>
+    </div>
+
+    <!-- ===== Urgent help: the same on every page ===== -->
+    <aside class="container" aria-labelledby="help-title">
+      <div class="help-now">
+        <h2 id="help-title">Need help now?</h2>
+        <ul>
+          <li>If a life is at risk, call <strong>999</strong>.</li>
+          <li>Urgent but not an emergency: call <strong>NHS 111</strong> and choose the mental health option.</li>
+          <li>To talk any time, day or night: Samaritans, free on <strong>116 123</strong>.</li>
+        </ul>
+        <p>The Hub is not an emergency service.</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h2>Visit the Hub</h2>
+        <p>12 Market Street, Northfield NF1 2AB<br>Monday to Friday, 9am to 5pm<br>Saturday, 10am to 1pm</p>
+      </section>
+      <section>
+        <h2>Get in touch</h2>
+        <p>Phone: <a href="tel:01632960123">01632 960 123</a><br>Text relay: 18001 01632 960 123<br>Email: <a href="mailto:hello@northfield-hub.example">hello@northfield-hub.example</a></p>
+      </section>
+      <section>
+        <h2>About this website</h2>
+        <p>Student prototype. The Hub, its services, people and phone numbers are made up, and nothing you type is sent anywhere.</p>
+      </section>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
