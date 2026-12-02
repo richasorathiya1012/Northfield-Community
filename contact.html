@@ -1,125 +1,137 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Talk to us – Northfield Wellbeing Hub</title>
-<meta name="description" content="Contact the Wellbeing Hub.">
-<link rel="stylesheet" href="css/styles.css">
-<script src="js/data.js" defer></script>
-<script src="js/main.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talk to us – Northfield Wellbeing Hub</title>
+  <meta name="description" content="Contact the Northfield Wellbeing Hub.">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="contact">
-<a class="skip-link" href="#main">Skip to main content</a>
-<aside class="exit-bar" aria-label="Leave this site quickly"><div class="container"><p style="margin:0">Worried someone may see this page? Leave quickly, or press the Shift key 3 times.</p>
-<button type="button" class="exit-btn" data-quick-exit>Leave this site now</button></div></aside>
-<header class="site-header">
-  <div class="proto-note" role="note"><div class="container">Student prototype<span class="long">. Services, people and phone numbers are made up, and nothing you enter is sent anywhere</span><span class="short">: made-up content, nothing is sent</span>.</div></div>
-  <div class="util-bar"><div class="container">
-    <p style="margin:0"><span class="long">Talk to a person: </span><span class="short">Call </span><a href="tel:01632960123"><strong>01632 960 123</strong></a><span class="long">, weekdays 9am to 5pm</span></p>
-    <div class="util-controls" role="group" aria-label="Reading settings">
-      <button type="button" class="util-btn" data-read-aloud aria-pressed="false" hidden>Listen<span class="long"> to this page</span></button>
-      <span aria-hidden="true">Text</span>
-      <button type="button" class="util-btn" data-text-size="normal" aria-pressed="true"><span aria-hidden="true">A</span><span class="visually-hidden">Normal text size</span></button>
-      <button type="button" class="util-btn" data-text-size="lg" aria-pressed="false" style="font-size:1.1rem"><span aria-hidden="true">A+</span><span class="visually-hidden">Large text</span></button>
-      <button type="button" class="util-btn" data-text-size="xl" aria-pressed="false" style="font-size:1.25rem"><span aria-hidden="true">A++</span><span class="visually-hidden">Extra large text</span></button>
-      <button type="button" class="util-btn" data-contrast aria-pressed="false"><span class="long">High contrast</span><span class="short">Contrast</span></button>
-    </div>
-  </div></div>
-  <div class="container header-inner">
-    <a class="logo" href="index.html"><svg width="40" height="44" viewBox="0 0 40 44" aria-hidden="true" focusable="false">
-<rect x="4" y="8" width="32" height="32" fill="#fff3a8" stroke="#1b1e2e" stroke-width="2" transform="rotate(-4 20 24)"/>
-<path d="M11 22h18M11 28h14M11 34h10" stroke="#1f3a93" stroke-width="2.4" stroke-linecap="round" transform="rotate(-4 20 24)"/>
-<circle cx="20" cy="9" r="6" fill="#d7263d" stroke="#1b1e2e" stroke-width="1.5"/></svg><span><span class="word">the Hub</span><small>Northfield Community Wellbeing Hub</small></span></a>
-    <div class="header-tools">
-      <a class="tabs-link" href="tabs.html">My tabs <span class="count" data-tabs-count aria-hidden="true">0</span></a>
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+<body>
+  <!-- Lets keyboard users jump past the menu -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Top bar: phone number and reading settings ===== -->
+  <div class="top-bar">
+    <div class="container">
+      <p>Talk to a person: <a href="tel:01632960123"><strong>01632 960 123</strong></a>, weekdays 9am to 5pm</p>
+      <div>
+        <button type="button" class="setting-btn" id="big-text-btn" aria-pressed="false">Bigger text</button>
+        <button type="button" class="setting-btn" id="contrast-btn" aria-pressed="false">High contrast</button>
+      </div>
     </div>
   </div>
-  <nav id="primary-nav" class="primary-nav" aria-label="Main"><ul>
-<li><a href="index.html"><span>Home</span></a></li>
-<li><a href="services.html"><span>Find support</span></a></li>
-<li><a href="events.html"><span>What's on</span></a></li>
-<li><a href="news.html"><span>Noticeboard</span></a></li>
-<li><a href="contact.html" aria-current="page"><span>Talk to us</span></a></li>
-  </ul></nav>
-</header>
-<nav class="breadcrumbs container" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li>Talk to us</li></ol></nav>
-<main id="main" tabindex="-1">
 
-<div class="container">
-  <div class="page-head"><h1>Talk to us</h1><p class="lead">A real person reads every message and answers every call. Choose the way that suits you.</p></div>
-  <div class="two-col">
-    <div>
-      <section aria-labelledby="cb-title" class="panel" style="margin-bottom:2rem">
-        <h2 id="cb-title">Ask us to call you</h2>
-        <p>Phone calls can be hard to make. Leave your number and we will call you within 1 working day, at a time that suits you.</p>
-        <div class="error-summary" id="cb-errors" tabindex="-1" role="alert" hidden></div>
-        <form id="callback-form" novalidate>
-          <div class="field"><label for="cb-name">Your first name</label><input type="text" id="cb-name" autocomplete="given-name" style="max-width:20rem"></div>
-          <div class="field"><label for="cb-phone">Your phone number</label><input type="tel" id="cb-phone" autocomplete="tel" style="max-width:20rem"></div>
-          <fieldset class="field"><legend>When is a good time?</legend>
-            <div class="choice"><input type="radio" name="cb-time" id="cbt-morning"><label for="cbt-morning">Morning (9am to 12pm)</label></div>
-            <div class="choice"><input type="radio" name="cb-time" id="cbt-afternoon"><label for="cbt-afternoon">Afternoon (12pm to 5pm)</label></div>
-            <div class="choice"><input type="radio" name="cb-time" id="cbt-any"><label for="cbt-any">Any time</label></div></fieldset>
-          <div class="choice" style="margin-bottom:1.25rem"><input type="checkbox" id="cb-private"><label for="cb-private">Please don't say you are from the Wellbeing Hub if someone else answers</label></div>
-          <button type="submit" class="btn">Ask for a call</button>
-        </form>
-        <div id="callback-done" hidden><h3>We will call you</h3><p style="margin:0">Someone from the Hub will call within 1 working day. (Prototype: nothing has been sent.)</p></div>
+  <!-- ===== Header: logo and menu ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">the Hub <span>Northfield Community Wellbeing Hub</span></a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    </div>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Find support</a></li>
+        <li><a href="events.html">What's on</a></li>
+        <li><a href="book.html">Book a place</a></li>
+        <li><a href="news.html">Noticeboard</a></li>
+        <li><a href="contact.html" aria-current="page">Talk to us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== Main content: different on every page ===== -->
+  <main id="main">
+
+    <div class="container" style="max-width:48rem">
+      <h1 style="margin-top:1.5rem">Talk to us</h1>
+      <p>A real person reads every message and answers every call.</p>
+
+      <div class="panel">
+        <h2 style="font-size:1.3rem">Phone or visit</h2>
+        <p><strong>Phone:</strong> <a href="tel:01632960123">01632 960 123</a>, Monday to Friday, 9am to 5pm</p>
+        <p><strong>Text relay:</strong> 18001 01632 960 123</p>
+        <p><strong>Visit:</strong> 12 Market Street, NF1 2AB. Buses 4 and 12 stop 2 minutes away.</p>
+      </div>
+
+      <h2>Send us a message</h2>
+      <form class="checked-form" data-success="message-done" novalidate>
+        <div class="error-summary" tabindex="-1" role="alert" hidden></div>
+
+        <div class="field">
+          <label for="c-name">Your name</label>
+          <input type="text" id="c-name" autocomplete="name" data-error="Enter your name">
+        </div>
+
+        <div class="field">
+          <label for="c-email">Email address</label>
+          <input type="email" id="c-email" autocomplete="email" data-error="Enter your email address so we can reply">
+        </div>
+
+        <fieldset class="field" id="c-reply" data-error="Choose how we should reply">
+          <legend>How should we reply?</legend>
+          <div class="choice"><input type="radio" name="reply" id="reply-email"><label for="reply-email">Email</label></div>
+          <div class="choice"><input type="radio" name="reply" id="reply-phone"><label for="reply-phone">Phone call</label></div>
+        </fieldset>
+
+        <div class="field">
+          <label for="c-message">Your message</label>
+          <textarea id="c-message" rows="5" data-error="Write your message"></textarea>
+        </div>
+
+        <button type="submit" class="btn">Send message</button>
+      </form>
+
+      <div class="success" id="message-done" tabindex="-1" hidden>
+        <h2>Message sent</h2>
+        <p>We reply within 2 working days. <em>(Prototype: nothing has been sent.)</em></p>
+      </div>
+
+      <section aria-labelledby="faq-title" style="margin-top:2rem">
+        <h2 id="faq-title">Questions people often ask</h2>
+        <details><summary>Do I need a referral from my doctor?</summary><p>No. Almost everything is open to anyone who lives in Northfield.</p></details>
+        <details><summary>What if I feel too nervous to go in?</summary><p>That is very common. Tick "meet me at the door" when you book, or call us first and we will tell you what to expect.</p></details>
+        <details><summary>Can I bring someone with me?</summary><p>Yes. Carers, friends and support workers are always welcome and do not need to book.</p></details>
       </section>
-      <section id="message" aria-labelledby="msg-title">
-        <h2 id="msg-title">Or send a message</h2>
-        <div class="error-summary" id="c-errors" tabindex="-1" role="alert" hidden></div>
-        <form id="message-form" novalidate>
-          <div class="field"><label for="c-name">Your name</label><input type="text" id="c-name" autocomplete="name"></div>
-          <div class="field"><label for="c-email">Email address</label><input type="email" id="c-email" autocomplete="email"></div>
-          <div class="field"><label for="c-message">Your message</label><textarea id="c-message" rows="5"></textarea></div>
-          <button type="submit" class="btn">Send message</button>
-        </form>
-        <div id="message-done" class="panel panel-ok" hidden><h3>Message sent</h3><p style="margin:0">We reply within 2 working days. (Prototype: nothing has been sent.)</p></div>
+
+      <section aria-labelledby="privacy-title" style="margin-top:2rem">
+        <h2 id="privacy-title">How we use your information</h2>
+        <p>We only ask for what we need to book your place or reply to you. We do not share it without your permission, and we delete booking details 3 months after the event.</p>
       </section>
     </div>
-    <aside>
-      <div class="panel" style="margin-bottom:1.25rem">
-        <h2 style="font-size:1.3rem">Phone or visit</h2>
-        <p><strong>Phone:</strong> <a href="tel:01632960123">01632 960 123</a><br>Monday to Friday, 9am to 5pm</p>
-        <p><strong>Text relay:</strong> 18001 01632 960 123</p>
-        <p style="margin:0"><strong>Visit:</strong> 12 Market Street, NF1 2AB. Buses 4 and 12 stop 2 minutes away. Step-free entrance, hearing loop and a quiet room.</p>
+
+    <!-- ===== Urgent help: the same on every page ===== -->
+    <aside class="container" aria-labelledby="help-title">
+      <div class="help-now">
+        <h2 id="help-title">Need help now?</h2>
+        <ul>
+          <li>If a life is at risk, call <strong>999</strong>.</li>
+          <li>Urgent but not an emergency: call <strong>NHS 111</strong> and choose the mental health option.</li>
+          <li>To talk any time, day or night: Samaritans, free on <strong>116 123</strong>.</li>
+        </ul>
+        <p>The Hub is not an emergency service.</p>
       </div>
     </aside>
-  </div>
-  <section class="section" aria-labelledby="faq-title" style="max-width:48rem">
-    <h2 id="faq-title">Questions people often ask</h2>
-    <details class="first-visit"><summary>Do I need a referral from my doctor?</summary><p>No. Almost everything is open to anyone who lives in Northfield.</p></details>
-    <details class="first-visit"><summary>What if I get there and feel too nervous to go in?</summary><p>That is very common. Tick "meet me at the door" when you book, or call us first and we will tell you exactly what to expect.</p></details>
-    <details class="first-visit"><summary>Can I bring someone with me?</summary><p>Yes. Carers, friends and support workers are always welcome and do not need to book.</p></details>
-    <details class="first-visit"><summary>I don't speak English well. Can you help?</summary><p>Yes. We can book a free interpreter. Tell us which language you need.</p></details>
-  </section>
-  <section class="section-tight" id="privacy" aria-labelledby="pr-title" style="max-width:48rem"><h2 id="pr-title">How we use your information</h2><p>We only ask for what we need to book your place or reply to you. We do not share it without your permission, and we delete booking details 3 months after the event. My tabs are kept only on your device.</p></section>
-  <section class="section-tight" id="accessibility" aria-labelledby="ac-title" style="max-width:48rem"><h2 id="ac-title">Accessibility statement</h2><p>This website aims to meet WCAG 2.2 level AA. You can make the text larger, switch on high contrast, have the page read aloud, zoom to 400%, and use the whole site with a keyboard or a screen reader. If something does not work for you, please <a href="#message">tell us</a> or call 01632 960 123.</p></section>
-</div>
+  </main>
 
-</main>
-<aside class="help-now" aria-label="Urgent help">
-  <button type="button" aria-expanded="false" aria-controls="help-panel">Need help now?</button>
-  <div class="help-panel" id="help-panel" hidden>
-    <h2 tabindex="-1">If you need help now</h2>
-    <ul><li>If a life is at risk, call <strong>999</strong>.</li>
-    <li>Urgent but not an emergency: call <strong>NHS 111</strong>, or 111 and choose the mental health option.</li>
-    <li>To talk any time, day or night: Samaritans, free on <strong>116 123</strong>.</li>
-    <li>If you would rather text: text <strong>SHOUT</strong> to <strong>85258</strong>.</li></ul>
-    <p style="margin:0">The Hub is not an emergency service.</p>
-  </div>
-</aside>
-<div id="announcer" class="visually-hidden" aria-live="polite"></div>
-<footer class="site-footer"><div class="container">
-  <div class="footer-grid">
-    <section aria-labelledby="f1"><h2 id="f1">Visit the Hub</h2><p>12 Market Street, Northfield NF1 2AB</p><p>Monday to Friday, 9am to 5pm<br>Saturday, 10am to 1pm</p></section>
-    <section aria-labelledby="f2"><h2 id="f2">Get in touch</h2><ul><li>Phone: <a href="tel:01632960123">01632 960 123</a></li><li>Text relay: 18001 01632 960 123</li><li>Email: <a href="mailto:hello@northfield-hub.example">hello@northfield-hub.example</a></li></ul></section>
-    <section aria-labelledby="f3"><h2 id="f3">About this website</h2><ul><li><a href="contact.html#accessibility">Accessibility statement</a></li><li><a href="contact.html#privacy">How we use your information</a></li><li><a href="tabs.html">My tabs</a></li></ul></section>
-  </div>
-  <p class="footer-small">Run by Northfield Borough Council with local charities (fictional). &copy; <span id="year">2026</span></p>
-</div></footer>
-<noscript><p class="container panel">Parts of this prototype need JavaScript. Please call 01632 960 123 and we will help you.</p></noscript>
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h2>Visit the Hub</h2>
+        <p>12 Market Street, Northfield NF1 2AB<br>Monday to Friday, 9am to 5pm<br>Saturday, 10am to 1pm</p>
+      </section>
+      <section>
+        <h2>Get in touch</h2>
+        <p>Phone: <a href="tel:01632960123">01632 960 123</a><br>Text relay: 18001 01632 960 123<br>Email: <a href="mailto:hello@northfield-hub.example">hello@northfield-hub.example</a></p>
+      </section>
+      <section>
+        <h2>About this website</h2>
+        <p>Student prototype. The Hub, its services, people and phone numbers are made up, and nothing you type is sent anywhere.</p>
+      </section>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
