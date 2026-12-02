@@ -1,143 +1,147 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Book a place – Northfield Wellbeing Hub</title>
-<meta name="description" content="Book a place at an event.">
-<link rel="stylesheet" href="css/styles.css">
-<script src="js/data.js" defer></script>
-<script src="js/main.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a place – Northfield Wellbeing Hub</title>
+  <meta name="description" content="Book a place at a Hub event.">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="book">
-<a class="skip-link" href="#main">Skip to main content</a>
+<body>
+  <!-- Lets keyboard users jump past the menu -->
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-<header class="site-header">
-  <div class="proto-note" role="note"><div class="container">Student prototype<span class="long">. Services, people and phone numbers are made up, and nothing you enter is sent anywhere</span><span class="short">: made-up content, nothing is sent</span>.</div></div>
-  <div class="util-bar"><div class="container">
-    <p style="margin:0"><span class="long">Talk to a person: </span><span class="short">Call </span><a href="tel:01632960123"><strong>01632 960 123</strong></a><span class="long">, weekdays 9am to 5pm</span></p>
-    <div class="util-controls" role="group" aria-label="Reading settings">
-      <button type="button" class="util-btn" data-read-aloud aria-pressed="false" hidden>Listen<span class="long"> to this page</span></button>
-      <span aria-hidden="true">Text</span>
-      <button type="button" class="util-btn" data-text-size="normal" aria-pressed="true"><span aria-hidden="true">A</span><span class="visually-hidden">Normal text size</span></button>
-      <button type="button" class="util-btn" data-text-size="lg" aria-pressed="false" style="font-size:1.1rem"><span aria-hidden="true">A+</span><span class="visually-hidden">Large text</span></button>
-      <button type="button" class="util-btn" data-text-size="xl" aria-pressed="false" style="font-size:1.25rem"><span aria-hidden="true">A++</span><span class="visually-hidden">Extra large text</span></button>
-      <button type="button" class="util-btn" data-contrast aria-pressed="false"><span class="long">High contrast</span><span class="short">Contrast</span></button>
-    </div>
-  </div></div>
-  <div class="container header-inner">
-    <a class="logo" href="index.html"><svg width="40" height="44" viewBox="0 0 40 44" aria-hidden="true" focusable="false">
-<rect x="4" y="8" width="32" height="32" fill="#fff3a8" stroke="#1b1e2e" stroke-width="2" transform="rotate(-4 20 24)"/>
-<path d="M11 22h18M11 28h14M11 34h10" stroke="#1f3a93" stroke-width="2.4" stroke-linecap="round" transform="rotate(-4 20 24)"/>
-<circle cx="20" cy="9" r="6" fill="#d7263d" stroke="#1b1e2e" stroke-width="1.5"/></svg><span><span class="word">the Hub</span><small>Northfield Community Wellbeing Hub</small></span></a>
-    <div class="header-tools">
-      <a class="tabs-link" href="tabs.html">My tabs <span class="count" data-tabs-count aria-hidden="true">0</span></a>
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
-    </div>
-  </div>
-  <nav id="primary-nav" class="primary-nav" aria-label="Main"><ul>
-<li><a href="index.html"><span>Home</span></a></li>
-<li><a href="services.html"><span>Find support</span></a></li>
-<li><a href="events.html"><span>What's on</span></a></li>
-<li><a href="news.html"><span>Noticeboard</span></a></li>
-<li><a href="contact.html"><span>Talk to us</span></a></li>
-  </ul></nav>
-</header>
-<nav class="breadcrumbs container" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li>Book a place</li></ol></nav>
-<main id="main" tabindex="-1">
-
-<div class="container" style="max-width:52rem">
-  <div class="page-head"><h1>Book a place</h1><p>Four short steps, about 2 minutes. Nothing is booked until you press <strong>Confirm booking</strong>. Prefer to book by phone? Call 01632 960 123.</p></div>
-  <div class="clipboard">
-    <ol class="steps" aria-label="Booking progress">
-      <li aria-current="step"><span class="step-name">Choose event</span></li><li><span class="step-name">Your details</span></li><li><span class="step-name">Make it easier</span></li><li><span class="step-name">Check and confirm</span></li>
-    </ol>
-    <p class="step-count" id="step-count">Step 1 of 4: Choose event</p>
-    <div class="error-summary" id="error-summary" tabindex="-1" role="alert" aria-labelledby="es-title" hidden></div>
-    <form id="booking-form" novalidate>
-      <section class="wizard-step" aria-labelledby="s1">
-        <h2 id="s1">Which event would you like to book?</h2>
-        <div class="field"><label for="b-event">Event</label><span class="hint" id="b-event-hint">Listed by date. You can also <a href="events.html">pick a day on What's on</a>.</span><select id="b-event" aria-describedby="b-event-hint"></select></div>
-        <div class="event-summary" id="event-summary" aria-live="polite" hidden></div>
-        <div class="field"><label for="b-places">How many places?</label><span class="hint" id="b-places-hint">Carers, support workers and children under 5 do not need a place.</span><select id="b-places" style="max-width:8rem" aria-describedby="b-places-hint"><option>1</option></select></div>
-        <div class="btn-row"><button type="button" class="btn" data-next>Continue</button></div>
-      </section>
-      <section class="wizard-step" aria-labelledby="s2" hidden>
-        <h2 id="s2">Your details</h2>
-        <fieldset class="field"><legend>Who is the booking for?</legend>
-          <div class="choice"><input type="radio" id="who-me" name="who" value="me" checked><label for="who-me">Me</label></div>
-          <div class="choice"><input type="radio" id="who-other" name="who" value="other"><label for="who-other">Someone I help or care for</label></div>
-        </fieldset>
-        <div class="field" id="other-person" hidden><label for="b-guest">Their name</label><input type="text" id="b-guest" autocomplete="off"></div>
-        <div class="field"><label for="b-name">Your full name</label><input type="text" id="b-name" autocomplete="name" spellcheck="false"></div>
-        <fieldset class="field"><legend>How should we contact you about this booking?</legend>
-          <div class="choice"><input type="radio" id="m-email" name="method" value="email"><label for="m-email">Email</label></div>
-          <div class="choice"><input type="radio" id="m-phone" name="method" value="phone"><label for="m-phone">Phone call</label></div>
-          <div class="choice"><input type="radio" id="m-text" name="method" value="text"><label for="m-text">Text message</label></div>
-        </fieldset>
-        <div class="field"><label for="b-email">Email address<span id="email-opt"> (optional)</span></label><input type="email" id="b-email" autocomplete="email" spellcheck="false"></div>
-        <div class="field"><label for="b-phone">Phone number<span id="phone-opt"> (optional)</span></label><span class="hint" id="b-phone-hint">For example, 07700 900 123</span><input type="tel" id="b-phone" autocomplete="tel" aria-describedby="b-phone-hint"></div>
-        <div class="btn-row"><button type="button" class="btn" data-next>Continue</button><button type="button" class="btn btn-ghost" data-back>Back</button></div>
-      </section>
-      <section class="wizard-step" aria-labelledby="s3" hidden>
-        <h2 id="s3">Is there anything that would make it easier to come?</h2>
-        <fieldset class="field"><legend>Walking in for the first time</legend>
-          <div class="choice"><input type="checkbox" id="b-buddy" aria-describedby="b-buddy-hint"><div><label for="b-buddy">I'd like someone to meet me at the door</label><span class="hint" id="b-buddy-hint">A volunteer will wait for you at the entrance and walk in with you.</span></div></div>
-        </fieldset>
-        <fieldset class="field"><legend>Other help (optional)</legend><span class="hint">Tick all that apply.</span>
-          <div class="choice"><input type="checkbox" id="n1" name="needs"><label for="n1">Step-free access or a wheelchair space</label></div>
-          <div class="choice"><input type="checkbox" id="n2" name="needs"><label for="n2">Hearing loop</label></div>
-          <div class="choice"><input type="checkbox" id="n3" name="needs"><label for="n3">British Sign Language interpreter</label></div>
-          <div class="choice"><input type="checkbox" id="n4" name="needs"><label for="n4">Large print or Easy Read information</label></div>
-          <div class="choice"><input type="checkbox" id="n5" name="needs"><label for="n5">An interpreter for another language</label></div>
-          <div class="choice"><input type="checkbox" id="n6" name="needs"><label for="n6">A quiet seat near the door</label></div>
-        </fieldset>
-        <div class="field"><label for="b-other">Anything else we should know? (optional)</label><textarea id="b-other" rows="3"></textarea></div>
-        <div class="field"><span class="label">Your permission (required)</span><span class="hint" id="b-consent-hint">You need to tick this box to continue.</span>
-          <div class="choice"><input type="checkbox" id="b-consent" aria-describedby="b-consent-hint"><label for="b-consent">I agree that the Hub can keep my details to manage this booking. They are deleted 3 months after the event. <a href="contact.html#privacy">How we use your information</a></label></div></div>
-        <div class="btn-row"><button type="button" class="btn" data-next>Continue</button><button type="button" class="btn btn-ghost" data-back>Back</button></div>
-      </section>
-      <section class="wizard-step" aria-labelledby="s4" hidden>
-        <h2 id="s4">Check your answers</h2>
-        <dl class="check-list" id="check-list"></dl>
-        <p>If you cannot come, please tell us so someone else can have your place.</p>
-        <div class="btn-row"><button type="submit" class="btn">Confirm booking</button><button type="button" class="btn btn-ghost" data-back>Back</button></div>
-      </section>
-    </form>
-    <section id="booking-done" hidden aria-labelledby="done-title">
-      <div class="ticket">
-        <div class="main"><h2 id="done-title">Booking confirmed</h2><p><strong id="done-event"></strong><br><span id="done-when"></span><br><span id="done-where"></span></p><p id="done-contact"></p><p id="done-buddy" hidden><strong>A volunteer will meet you at the door.</strong> Look for a yellow Hub lanyard.</p></div>
-        <div class="stub"><p style="margin:0">Your reference</p><p class="ref" id="done-ref"></p><p style="margin:0;font-size:1rem">Quote this if you call us</p></div>
+  <!-- ===== Top bar: phone number and reading settings ===== -->
+  <div class="top-bar">
+    <div class="container">
+      <p>Talk to a person: <a href="tel:01632960123"><strong>01632 960 123</strong></a>, weekdays 9am to 5pm</p>
+      <div>
+        <button type="button" class="setting-btn" id="big-text-btn" aria-pressed="false">Bigger text</button>
+        <button type="button" class="setting-btn" id="contrast-btn" aria-pressed="false">High contrast</button>
       </div>
-      <h3 style="margin-top:1.5rem">What happens next</h3>
-      <ul><li>We will remind you the day before.</li><li>This event has been added to <a href="tabs.html">My tabs</a>.</li><li>If your plans change, call 01632 960 123.</li></ul>
-      <div class="btn-row"><a class="btn btn-ghost" id="ics-link" download="hub-booking.ics" href="#">Add to my phone's calendar</a><a class="btn" href="events.html">Book something else</a></div>
-      <p class="muted" style="margin-top:1rem">Prototype: no real booking has been made.</p>
-    </section>
+    </div>
   </div>
-</div>
 
-</main>
-<aside class="help-now" aria-label="Urgent help">
-  <button type="button" aria-expanded="false" aria-controls="help-panel">Need help now?</button>
-  <div class="help-panel" id="help-panel" hidden>
-    <h2 tabindex="-1">If you need help now</h2>
-    <ul><li>If a life is at risk, call <strong>999</strong>.</li>
-    <li>Urgent but not an emergency: call <strong>NHS 111</strong>, or 111 and choose the mental health option.</li>
-    <li>To talk any time, day or night: Samaritans, free on <strong>116 123</strong>.</li>
-    <li>If you would rather text: text <strong>SHOUT</strong> to <strong>85258</strong>.</li></ul>
-    <p style="margin:0">The Hub is not an emergency service.</p>
-  </div>
-</aside>
-<div id="announcer" class="visually-hidden" aria-live="polite"></div>
-<footer class="site-footer"><div class="container">
-  <div class="footer-grid">
-    <section aria-labelledby="f1"><h2 id="f1">Visit the Hub</h2><p>12 Market Street, Northfield NF1 2AB</p><p>Monday to Friday, 9am to 5pm<br>Saturday, 10am to 1pm</p></section>
-    <section aria-labelledby="f2"><h2 id="f2">Get in touch</h2><ul><li>Phone: <a href="tel:01632960123">01632 960 123</a></li><li>Text relay: 18001 01632 960 123</li><li>Email: <a href="mailto:hello@northfield-hub.example">hello@northfield-hub.example</a></li></ul></section>
-    <section aria-labelledby="f3"><h2 id="f3">About this website</h2><ul><li><a href="contact.html#accessibility">Accessibility statement</a></li><li><a href="contact.html#privacy">How we use your information</a></li><li><a href="tabs.html">My tabs</a></li></ul></section>
-  </div>
-  <p class="footer-small">Run by Northfield Borough Council with local charities (fictional). &copy; <span id="year">2026</span></p>
-</div></footer>
-<noscript><p class="container panel">Parts of this prototype need JavaScript. Please call 01632 960 123 and we will help you.</p></noscript>
+  <!-- ===== Header: logo and menu ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">the Hub <span>Northfield Community Wellbeing Hub</span></a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    </div>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Find support</a></li>
+        <li><a href="events.html">What's on</a></li>
+        <li><a href="book.html" aria-current="page">Book a place</a></li>
+        <li><a href="news.html">Noticeboard</a></li>
+        <li><a href="contact.html">Talk to us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== Main content: different on every page ===== -->
+  <main id="main">
+
+    <div class="container" style="max-width:48rem">
+      <h1 style="margin-top:1.5rem">Book a place</h1>
+      <p>This takes about 2 minutes. Prefer to book by phone? Call 01632 960 123.</p>
+
+      <!-- novalidate turns off the browser's own pop-ups so main.js can show clearer messages -->
+      <form class="checked-form panel" data-success="booking-done" novalidate>
+        <div class="error-summary" tabindex="-1" role="alert" hidden></div>
+
+        <div class="field">
+          <label for="event">Which event?</label>
+          <select id="event" data-error="Choose the event you want to book">
+            <option value="">Choose an event</option>
+            <option>Mindful Mondays (online) (Monday, 6pm to 7pm)</option>
+            <option>Cook on a budget workshop (other Tuesday, 11am to 12:30pm)</option>
+            <option>Beginners' running group (Tuesday, 6:30pm to 7:30pm)</option>
+            <option>Health Walk: riverside loop (Wednesday, 10:30am to 11:30am)</option>
+            <option>Parenting Plus: managing big feelings (Wednesday, 12:30pm to 2:30pm)</option>
+            <option>Digital Buddies: get online with confidence (Thursday, 1pm to 3pm)</option>
+            <option>Sleep better workshop (other Thursday, 6pm to 7:30pm)</option>
+            <option>Seated exercise class (Friday, 11am to 12pm)</option>
+            <option>Saturday Health Walk (Saturday, 10am to 11am)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="name">Your full name</label>
+          <input type="text" id="name" autocomplete="name" data-error="Enter your full name">
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <span class="hint" id="phone-hint">We will text you a reminder the day before. For example, 07700 900 123</span>
+          <input type="tel" id="phone" autocomplete="tel" aria-describedby="phone-hint" data-error="Enter your phone number">
+        </div>
+
+        <div class="field">
+          <label for="email">Email address (optional)</label>
+          <input type="email" id="email" autocomplete="email">
+        </div>
+
+        <fieldset class="field">
+          <legend>Is there anything that would make it easier to come? (optional)</legend>
+          <div class="choice"><input type="checkbox" id="help-door"><label for="help-door">I'd like someone to meet me at the door</label></div>
+          <div class="choice"><input type="checkbox" id="help-step"><label for="help-step">Step-free access or a wheelchair space</label></div>
+          <div class="choice"><input type="checkbox" id="help-loop"><label for="help-loop">Hearing loop</label></div>
+          <div class="choice"><input type="checkbox" id="help-quiet"><label for="help-quiet">A quiet seat near the door</label></div>
+        </fieldset>
+
+        <div class="field">
+          <div class="choice">
+            <input type="checkbox" id="consent" data-error="Tick the box so we can keep your details for this booking">
+            <label for="consent">I agree the Hub can keep my details to manage this booking. They are deleted 3 months after the event.</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn">Confirm booking</button>
+      </form>
+
+      <!-- Shown by main.js when the form is filled in correctly -->
+      <div class="success" id="booking-done" tabindex="-1" hidden>
+        <h2>Booking confirmed</h2>
+        <p>Thank you. We will text you a reminder the day before.</p>
+        <p>If you cannot come, please call 01632 960 123 so someone else can have your place.</p>
+        <p><em>Prototype: no real booking has been made.</em></p>
+      </div>
+    </div>
+
+    <!-- ===== Urgent help: the same on every page ===== -->
+    <aside class="container" aria-labelledby="help-title">
+      <div class="help-now">
+        <h2 id="help-title">Need help now?</h2>
+        <ul>
+          <li>If a life is at risk, call <strong>999</strong>.</li>
+          <li>Urgent but not an emergency: call <strong>NHS 111</strong> and choose the mental health option.</li>
+          <li>To talk any time, day or night: Samaritans, free on <strong>116 123</strong>.</li>
+        </ul>
+        <p>The Hub is not an emergency service.</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h2>Visit the Hub</h2>
+        <p>12 Market Street, Northfield NF1 2AB<br>Monday to Friday, 9am to 5pm<br>Saturday, 10am to 1pm</p>
+      </section>
+      <section>
+        <h2>Get in touch</h2>
+        <p>Phone: <a href="tel:01632960123">01632 960 123</a><br>Text relay: 18001 01632 960 123<br>Email: <a href="mailto:hello@northfield-hub.example">hello@northfield-hub.example</a></p>
+      </section>
+      <section>
+        <h2>About this website</h2>
+        <p>Student prototype. The Hub, its services, people and phone numbers are made up, and nothing you type is sent anywhere.</p>
+      </section>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
