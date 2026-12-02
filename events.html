@@ -1,103 +1,192 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's on – Northfield Wellbeing Hub</title>
-<meta name="description" content="Groups, classes and workshops.">
-<link rel="stylesheet" href="css/styles.css">
-<script src="js/data.js" defer></script>
-<script src="js/main.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What's on – Northfield Wellbeing Hub</title>
+  <meta name="description" content="Weekly groups, classes and workshops at the Hub.">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="events">
-<a class="skip-link" href="#main">Skip to main content</a>
+<body>
+  <!-- Lets keyboard users jump past the menu -->
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-<header class="site-header">
-  <div class="proto-note" role="note"><div class="container">Student prototype<span class="long">. Services, people and phone numbers are made up, and nothing you enter is sent anywhere</span><span class="short">: made-up content, nothing is sent</span>.</div></div>
-  <div class="util-bar"><div class="container">
-    <p style="margin:0"><span class="long">Talk to a person: </span><span class="short">Call </span><a href="tel:01632960123"><strong>01632 960 123</strong></a><span class="long">, weekdays 9am to 5pm</span></p>
-    <div class="util-controls" role="group" aria-label="Reading settings">
-      <button type="button" class="util-btn" data-read-aloud aria-pressed="false" hidden>Listen<span class="long"> to this page</span></button>
-      <span aria-hidden="true">Text</span>
-      <button type="button" class="util-btn" data-text-size="normal" aria-pressed="true"><span aria-hidden="true">A</span><span class="visually-hidden">Normal text size</span></button>
-      <button type="button" class="util-btn" data-text-size="lg" aria-pressed="false" style="font-size:1.1rem"><span aria-hidden="true">A+</span><span class="visually-hidden">Large text</span></button>
-      <button type="button" class="util-btn" data-text-size="xl" aria-pressed="false" style="font-size:1.25rem"><span aria-hidden="true">A++</span><span class="visually-hidden">Extra large text</span></button>
-      <button type="button" class="util-btn" data-contrast aria-pressed="false"><span class="long">High contrast</span><span class="short">Contrast</span></button>
-    </div>
-  </div></div>
-  <div class="container header-inner">
-    <a class="logo" href="index.html"><svg width="40" height="44" viewBox="0 0 40 44" aria-hidden="true" focusable="false">
-<rect x="4" y="8" width="32" height="32" fill="#fff3a8" stroke="#1b1e2e" stroke-width="2" transform="rotate(-4 20 24)"/>
-<path d="M11 22h18M11 28h14M11 34h10" stroke="#1f3a93" stroke-width="2.4" stroke-linecap="round" transform="rotate(-4 20 24)"/>
-<circle cx="20" cy="9" r="6" fill="#d7263d" stroke="#1b1e2e" stroke-width="1.5"/></svg><span><span class="word">the Hub</span><small>Northfield Community Wellbeing Hub</small></span></a>
-    <div class="header-tools">
-      <a class="tabs-link" href="tabs.html">My tabs <span class="count" data-tabs-count aria-hidden="true">0</span></a>
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+  <!-- ===== Top bar: phone number and reading settings ===== -->
+  <div class="top-bar">
+    <div class="container">
+      <p>Talk to a person: <a href="tel:01632960123"><strong>01632 960 123</strong></a>, weekdays 9am to 5pm</p>
+      <div>
+        <button type="button" class="setting-btn" id="big-text-btn" aria-pressed="false">Bigger text</button>
+        <button type="button" class="setting-btn" id="contrast-btn" aria-pressed="false">High contrast</button>
+      </div>
     </div>
   </div>
-  <nav id="primary-nav" class="primary-nav" aria-label="Main"><ul>
-<li><a href="index.html"><span>Home</span></a></li>
-<li><a href="services.html"><span>Find support</span></a></li>
-<li><a href="events.html" aria-current="page"><span>What's on</span></a></li>
-<li><a href="news.html"><span>Noticeboard</span></a></li>
-<li><a href="contact.html"><span>Talk to us</span></a></li>
-  </ul></nav>
-</header>
-<nav class="breadcrumbs container" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li>What's on</li></ol></nav>
-<main id="main" tabindex="-1">
 
-<div class="container" id="events-app">
-  <div class="page-head">
-    <h1>What's on</h1>
-    <p class="lead">Pick a day to see what is pinned up. Days with events have a solid border. Press <strong>Keep this</strong> on a flyer to save it to My tabs.</p>
-  </div>
-  <p class="panel" id="service-note" hidden></p>
-  <div class="toolbar">
-    <div class="field" style="flex:1 1 16rem"><label for="event-cat">Type of event</label><select id="event-cat"><option value="all">All types</option><option value="mental">Mental health and wellbeing</option><option value="active">Physical activity</option><option value="family">Family and young people</option><option value="older">Older people and carers</option><option value="money">Money, housing and work</option></select></div>
-    <div role="group" aria-labelledby="tod-l"><span class="label" id="tod-l">Time of day</span><div class="chips">
-      <button type="button" class="chip" data-time="any" aria-pressed="true">Any time</button><button type="button" class="chip" data-time="morning" aria-pressed="false">Morning</button><button type="button" class="chip" data-time="afternoon" aria-pressed="false">Afternoon</button><button type="button" class="chip" data-time="evening" aria-pressed="false">Evening</button></div></div>
-    <div class="choice" style="margin:0 0 .4rem"><input type="checkbox" id="free-only"><label for="free-only">Free events only</label></div>
-  </div>
-  <div class="strip-head">
-    <h2 style="margin:0">Choose a day</h2>
-    <div role="group" aria-label="How to show dates" class="chips"><button type="button" class="chip" data-view="week" aria-pressed="true">Next 3 weeks</button><button type="button" class="chip" data-view="month" aria-pressed="false">Month calendar</button></div>
-  </div>
-  <div id="strip-view" style="margin-top:.75rem"><ul class="week-strip" id="week-strip" aria-label="Days"></ul></div>
-  <div id="month-view" hidden style="margin-top:.75rem">
-    <div class="cal-wrap">
-      <div class="cal-head"><button type="button" class="cal-nav" id="cal-prev"><span aria-hidden="true">&lsaquo;</span><span class="visually-hidden">Previous month</span></button><h3 id="cal-title" aria-live="polite"></h3><button type="button" class="cal-nav" id="cal-next"><span aria-hidden="true">&rsaquo;</span><span class="visually-hidden">Next month</span></button></div>
-      <table class="cal" aria-labelledby="cal-title" aria-describedby="cal-help"><thead><tr><th scope="col" abbr="Monday">Mon</th><th scope="col" abbr="Tuesday">Tue</th><th scope="col" abbr="Wednesday">Wed</th><th scope="col" abbr="Thursday">Thu</th><th scope="col" abbr="Friday">Fri</th><th scope="col" abbr="Saturday">Sat</th><th scope="col" abbr="Sunday">Sun</th></tr></thead><tbody id="cal-body"></tbody></table>
-      <p class="hint" id="cal-help" style="margin:.6rem 0 0">Keyboard: use the arrow keys to move between days, then press Enter.</p>
+  <!-- ===== Header: logo and menu ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">the Hub <span>Northfield Community Wellbeing Hub</span></a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
     </div>
-  </div>
-  <section class="section-tight" aria-labelledby="day-title" aria-live="polite">
-    <h2 id="day-title"></h2>
-    <p class="result-count" id="event-count"></p>
-    <ul class="flyer-grid three" id="day-events" style="margin-top:1.5rem"></ul>
-  </section>
-</div>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Find support</a></li>
+        <li><a href="events.html" aria-current="page">What's on</a></li>
+        <li><a href="book.html">Book a place</a></li>
+        <li><a href="news.html">Noticeboard</a></li>
+        <li><a href="contact.html">Talk to us</a></li>
+      </ul>
+    </nav>
+  </header>
 
-</main>
-<aside class="help-now" aria-label="Urgent help">
-  <button type="button" aria-expanded="false" aria-controls="help-panel">Need help now?</button>
-  <div class="help-panel" id="help-panel" hidden>
-    <h2 tabindex="-1">If you need help now</h2>
-    <ul><li>If a life is at risk, call <strong>999</strong>.</li>
-    <li>Urgent but not an emergency: call <strong>NHS 111</strong>, or 111 and choose the mental health option.</li>
-    <li>To talk any time, day or night: Samaritans, free on <strong>116 123</strong>.</li>
-    <li>If you would rather text: text <strong>SHOUT</strong> to <strong>85258</strong>.</li></ul>
-    <p style="margin:0">The Hub is not an emergency service.</p>
-  </div>
-</aside>
-<div id="announcer" class="visually-hidden" aria-live="polite"></div>
-<footer class="site-footer"><div class="container">
-  <div class="footer-grid">
-    <section aria-labelledby="f1"><h2 id="f1">Visit the Hub</h2><p>12 Market Street, Northfield NF1 2AB</p><p>Monday to Friday, 9am to 5pm<br>Saturday, 10am to 1pm</p></section>
-    <section aria-labelledby="f2"><h2 id="f2">Get in touch</h2><ul><li>Phone: <a href="tel:01632960123">01632 960 123</a></li><li>Text relay: 18001 01632 960 123</li><li>Email: <a href="mailto:hello@northfield-hub.example">hello@northfield-hub.example</a></li></ul></section>
-    <section aria-labelledby="f3"><h2 id="f3">About this website</h2><ul><li><a href="contact.html#accessibility">Accessibility statement</a></li><li><a href="contact.html#privacy">How we use your information</a></li><li><a href="tabs.html">My tabs</a></li></ul></section>
-  </div>
-  <p class="footer-small">Run by Northfield Borough Council with local charities (fictional). &copy; <span id="year">2026</span></p>
-</div></footer>
-<noscript><p class="container panel">Parts of this prototype need JavaScript. Please call 01632 960 123 and we will help you.</p></noscript>
+  <!-- ===== Main content: different on every page ===== -->
+  <main id="main">
+
+    <div class="container">
+      <h1 style="margin-top:1.5rem">What's on</h1>
+      <p>Groups, classes and workshops that run every week. Choose a type to see fewer events.</p>
+
+      <!-- The filter: main.js hides events that don't match -->
+      <div class="filter">
+        <label for="event-filter">Type of event</label>
+        <select id="event-filter">
+          <option value="all">All types</option>
+          <option value="mind">Mental health</option>
+          <option value="move">Physical activity</option>
+          <option value="family">Family</option>
+          <option value="older">Older people and carers</option>
+          <option value="money">Money and housing</option>
+        </select>
+      </div>
+      <p id="event-count" role="status" style="font-weight:700">Showing 9 events</p>
+
+      <ul class="card-grid" id="event-list">
+        <li data-type="mind">
+          <article class="flyer mind">
+            <p class="type">Mental health</p>
+            <h2 style="font-size:1.25rem">Mindful Mondays (online)</h2>
+            <p><strong>When:</strong> Every Monday, 6pm to 7pm</p>
+            <p><strong>Where:</strong> Online</p>
+            <p><strong>Cost:</strong> Free</p>
+            <a class="btn" href="book.html">Book a place<span class="visually-hidden"> on Mindful Mondays (online)</span></a>
+          </article>
+        </li>
+        <li data-type="money">
+          <article class="flyer money">
+            <p class="type">Money and housing</p>
+            <h2 style="font-size:1.25rem">Cook on a budget workshop</h2>
+            <p><strong>When:</strong> Every other Tuesday, 11am to 12:30pm</p>
+            <p><strong>Where:</strong> The Hub, 12 Market Street</p>
+            <p><strong>Cost:</strong> Free</p>
+            <a class="btn" href="book.html">Book a place<span class="visually-hidden"> on Cook on a budget workshop</span></a>
+          </article>
+        </li>
+        <li data-type="move">
+          <article class="flyer move">
+            <p class="type">Physical activity</p>
+            <h2 style="font-size:1.25rem">Beginners' running group</h2>
+            <p><strong>When:</strong> Every Tuesday, 6:30pm to 7:30pm</p>
+            <p><strong>Where:</strong> Riverside Park</p>
+            <p><strong>Cost:</strong> Free</p>
+            <a class="btn" href="book.html">Book a place<span class="visually-hidden"> on Beginners' running group</span></a>
+          </article>
+        </li>
+        <li data-type="move">
+          <article class="flyer move">
+            <p class="type">Physical activity</p>
+            <h2 style="font-size:1.25rem">Health Walk: riverside loop</h2>
+            <p><strong>When:</strong> Every Wednesday, 10:30am to 11:30am</p>
+            <p><strong>Where:</strong> Riverside Park café</p>
+            <p><strong>Cost:</strong> Free</p>
+            <a class="btn" href="book.html">Book a place<span class="visually-hidden"> on Health Walk: riverside loop</span></a>
+          </article>
+        </li>
+        <li data-type="family">
+          <article class="flyer family">
+            <p class="type">Family</p>
+            <h2 style="font-size:1.25rem">Parenting Plus: managing big feelings</h2>
+            <p><strong>When:</strong> Every Wednesday, 12:30pm to 2:30pm</p>
+            <p><strong>Where:</strong> The Hub, 12 Market Street</p>
+            <p><strong>Cost:</strong> Free</p>
+            <a class="btn" href="book.html">Book a place<span class="visually-hidden"> on Parenting Plus: managing big feelings</span></a>
+          </article>
+        </li>
+        <li data-type="older">
+          <article class="flyer older">
+            <p class="type">Older people and carers</p>
+            <h2 style="font-size:1.25rem">Digital Buddies: get online with confidence</h2>
+            <p><strong>When:</strong> Every Thursday, 1pm to 3pm</p>
+            <p><strong>Where:</strong> Northfield Library</p>
+            <p><strong>Cost:</strong> Free</p>
+            <a class="btn" href="book.html">Book a place<span class="visually-hidden"> on Digital Buddies: get online with confidence</span></a>
+          </article>
+        </li>
+        <li data-type="mind">
+          <article class="flyer mind">
+            <p class="type">Mental health</p>
+            <h2 style="font-size:1.25rem">Sleep better workshop</h2>
+            <p><strong>When:</strong> Every other Thursday, 6pm to 7:30pm</p>
+            <p><strong>Where:</strong> The Hub, 12 Market Street</p>
+            <p><strong>Cost:</strong> Free</p>
+            <a class="btn" href="book.html">Book a place<span class="visually-hidden"> on Sleep better workshop</span></a>
+          </article>
+        </li>
+        <li data-type="move">
+          <article class="flyer move">
+            <p class="type">Physical activity</p>
+            <h2 style="font-size:1.25rem">Seated exercise class</h2>
+            <p><strong>When:</strong> Every Friday, 11am to 12pm</p>
+            <p><strong>Where:</strong> St Anne's Community Centre</p>
+            <p><strong>Cost:</strong> £2</p>
+            <a class="btn" href="book.html">Book a place<span class="visually-hidden"> on Seated exercise class</span></a>
+          </article>
+        </li>
+        <li data-type="move">
+          <article class="flyer move">
+            <p class="type">Physical activity</p>
+            <h2 style="font-size:1.25rem">Saturday Health Walk</h2>
+            <p><strong>When:</strong> Every Saturday, 10am to 11am</p>
+            <p><strong>Where:</strong> Riverside Park café</p>
+            <p><strong>Cost:</strong> Free</p>
+            <a class="btn" href="book.html">Book a place<span class="visually-hidden"> on Saturday Health Walk</span></a>
+          </article>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ===== Urgent help: the same on every page ===== -->
+    <aside class="container" aria-labelledby="help-title">
+      <div class="help-now">
+        <h2 id="help-title">Need help now?</h2>
+        <ul>
+          <li>If a life is at risk, call <strong>999</strong>.</li>
+          <li>Urgent but not an emergency: call <strong>NHS 111</strong> and choose the mental health option.</li>
+          <li>To talk any time, day or night: Samaritans, free on <strong>116 123</strong>.</li>
+        </ul>
+        <p>The Hub is not an emergency service.</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h2>Visit the Hub</h2>
+        <p>12 Market Street, Northfield NF1 2AB<br>Monday to Friday, 9am to 5pm<br>Saturday, 10am to 1pm</p>
+      </section>
+      <section>
+        <h2>Get in touch</h2>
+        <p>Phone: <a href="tel:01632960123">01632 960 123</a><br>Text relay: 18001 01632 960 123<br>Email: <a href="mailto:hello@northfield-hub.example">hello@northfield-hub.example</a></p>
+      </section>
+      <section>
+        <h2>About this website</h2>
+        <p>Student prototype. The Hub, its services, people and phone numbers are made up, and nothing you type is sent anywhere.</p>
+      </section>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
