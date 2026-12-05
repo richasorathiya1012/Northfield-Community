@@ -258,6 +258,48 @@ function eventsOnDate(date) {
 }
 
 
+// Fills a table body with the days of one month, in rows of 7 (Monday first).
+// For each day it calls makeDay(date), which gives back what goes in that box.
+// Used by the Calendar page and by the drop-down calendar on the Book a place page.
+function fillMonth(tableBody, year, month, makeDay) {
+  tableBody.innerHTML = "";
+
+  const firstDay = new Date(year, month, 1);
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  // Our weeks start on Monday. Work out how many empty boxes come first.
+  // (getDay() gives 0 for Sunday, 1 for Monday...)
+  let emptyBoxes = firstDay.getDay() - 1;
+  if (emptyBoxes < 0) { emptyBoxes = 6; }   // Sunday goes at the end
+
+  let row = document.createElement("tr");
+
+  for (let i = 0; i < emptyBoxes; i++) {
+    row.appendChild(document.createElement("td"));
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const cell = document.createElement("td");
+    cell.appendChild(makeDay(new Date(year, month, day)));
+    row.appendChild(cell);
+
+    // After Sunday, start a new row
+    if (row.children.length === 7) {
+      tableBody.appendChild(row);
+      row = document.createElement("tr");
+    }
+  }
+
+  // Fill the last row with empty boxes
+  if (row.children.length > 0) {
+    while (row.children.length < 7) {
+      row.appendChild(document.createElement("td"));
+    }
+    tableBody.appendChild(row);
+  }
+}
+
+
 /* ---------- 5. Calendar page ---------- */
 const calendarDays = document.getElementById("calendar-days");
 
@@ -266,44 +308,10 @@ if (calendarDays) {
   let shownMonth = today.getMonth();   // the month on screen (0 to 11)
   let shownYear = today.getFullYear();
 
-  // Draws the whole month as rows of 7 days
+  // Draws the whole month
   function drawCalendar() {
     document.getElementById("month-title").textContent = monthNames[shownMonth] + " " + shownYear;
-    calendarDays.innerHTML = "";
-
-    const firstDay = new Date(shownYear, shownMonth, 1);
-    const daysInMonth = new Date(shownYear, shownMonth + 1, 0).getDate();
-
-    // Our weeks start on Monday. Work out how many empty boxes come first.
-    // (getDay() gives 0 for Sunday, 1 for Monday...)
-    let emptyBoxes = firstDay.getDay() - 1;
-    if (emptyBoxes < 0) { emptyBoxes = 6; }   // Sunday goes at the end
-
-    let row = document.createElement("tr");
-
-    for (let i = 0; i < emptyBoxes; i++) {
-      row.appendChild(document.createElement("td"));
-    }
-
-    for (let day = 1; day <= daysInMonth; day++) {
-      const cell = document.createElement("td");
-      cell.appendChild(makeDayButton(new Date(shownYear, shownMonth, day)));
-      row.appendChild(cell);
-
-      // After Sunday, start a new row
-      if (row.children.length === 7) {
-        calendarDays.appendChild(row);
-        row = document.createElement("tr");
-      }
-    }
-
-    // Fill the last row with empty boxes
-    if (row.children.length > 0) {
-      while (row.children.length < 7) {
-        row.appendChild(document.createElement("td"));
-      }
-      calendarDays.appendChild(row);
-    }
+    fillMonth(calendarDays, shownYear, shownMonth, makeDayButton);
   }
 
   // Makes the button for one day
@@ -438,41 +446,151 @@ if (bookingForm) {
     chosenDate = null;
   });
 
-  // Step 2: make a radio button for each of the next 6 dates
-  function makeDateChoices() {
+
+  /* ----- Step 2: the drop-down calendar ----- */
+  const dateButton = document.getElementById("date-btn");
+  const datePopup = document.getElementById("date-popup");
+  let popupMonth;   // the month showing in the drop-down (0 to 11)
+  let popupYear;
+
+  // Can this event be booked on this date? (It must be after today.)
+  function canBook(event, date) {
+    return date > getToday() && eventIsOn(event, date);
+  }
+
+  // Gets step 2 ready each time we arrive on it
+  function setUpDateStep() {
     const event = allEvents[eventSelect.value];
     document.getElementById("date-event-name").textContent = event.name;
 
-    // Find the next 6 dates, starting tomorrow
-    const dates = [];
-    const date = getToday();
-    while (dates.length < 6) {
-      date.setDate(date.getDate() + 1);   // move on one day
-      if (eventIsOn(event, date)) {
-        dates.push(dateToText(date));
+    // Only keep a date that fits this event
+    if (chosenDate && !canBook(event, textToDate(chosenDate))) {
+      chosenDate = null;
+    }
+
+    let startDate;
+    if (chosenDate) {
+      // Show the chosen date on the button
+      dateButton.value = chosenDate;
+      dateButton.textContent = niceDate(textToDate(chosenDate)) + ", " + event.time;
+      startDate = textToDate(chosenDate);
+    } else {
+      dateButton.value = "";
+      dateButton.textContent = "Choose a date";
+      // Open the calendar on the month of the next date you can book
+      startDate = getToday();
+      while (!canBook(event, startDate)) {
+        startDate.setDate(startDate.getDate() + 1);
       }
     }
 
-    // The calendar may have sent a date further ahead. Add it to the list.
-    if (chosenDate && !dates.includes(chosenDate) && eventIsOn(event, textToDate(chosenDate))) {
-      dates.push(chosenDate);
-      dates.sort();
-    }
-
-    let html = "";
-    dates.forEach(function (dateText, i) {
-      let ticked = "";
-      if (dateText === chosenDate) { ticked = " checked"; }
-
-      html += '<div class="choice">' +
-        '<input type="radio" name="date" id="date-' + i + '" value="' + dateText + '"' + ticked + ">" +
-        '<label for="date-' + i + '">' + niceDate(textToDate(dateText)) + ", " + event.time + "</label>" +
-        "</div>";
-    });
-    document.getElementById("date-list").innerHTML = html;
+    popupMonth = startDate.getMonth();
+    popupYear = startDate.getFullYear();
+    closePopup();
   }
 
-  // Step 5: fill in the "Check your booking" list
+  // Draws the days in the drop-down calendar
+  function drawPopup() {
+    const event = allEvents[eventSelect.value];
+    const today = getToday();
+    document.getElementById("popup-month").textContent = monthNames[popupMonth] + " " + popupYear;
+
+    // You can't go back to months that have gone
+    document.getElementById("popup-prev").disabled =
+      (popupYear === today.getFullYear() && popupMonth === today.getMonth());
+
+    fillMonth(document.getElementById("popup-days"), popupYear, popupMonth, function (date) {
+      // Dates you can book are buttons with a highlight
+      if (canBook(event, date)) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "pick-day";
+        button.textContent = date.getDate();
+        button.setAttribute("aria-label", niceDate(date) + ", available");
+
+        if (dateToText(date) === dateButton.value) {
+          button.classList.add("selected");
+          button.setAttribute("aria-pressed", "true");
+        }
+
+        button.addEventListener("click", function () {
+          pickDate(date);
+        });
+        return button;
+      }
+
+      // Other dates are plain grey numbers
+      const number = document.createElement("span");
+      number.className = "no-day";
+      number.textContent = date.getDate();
+      return number;
+    });
+  }
+
+  // Runs when a highlighted date is clicked
+  function pickDate(date) {
+    const event = allEvents[eventSelect.value];
+    chosenDate = dateToText(date);
+    dateButton.value = chosenDate;
+    dateButton.textContent = niceDate(date) + ", " + event.time;
+    closePopup();
+    dateButton.focus();
+  }
+
+  function openPopup() {
+    drawPopup();
+    datePopup.hidden = false;
+    dateButton.setAttribute("aria-expanded", "true");
+
+    // Move the keyboard to the chosen date, or the first date you can book
+    const firstChoice = datePopup.querySelector(".pick-day.selected") || datePopup.querySelector(".pick-day");
+    if (firstChoice) {
+      firstChoice.focus();
+    }
+  }
+
+  function closePopup() {
+    datePopup.hidden = true;
+    dateButton.setAttribute("aria-expanded", "false");
+  }
+
+  // The date button opens and closes the calendar
+  dateButton.addEventListener("click", function () {
+    if (datePopup.hidden) {
+      openPopup();
+    } else {
+      closePopup();
+    }
+  });
+
+  // The Escape key closes the calendar
+  datePopup.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closePopup();
+      dateButton.focus();
+    }
+  });
+
+  document.getElementById("popup-prev").addEventListener("click", function () {
+    popupMonth = popupMonth - 1;
+    if (popupMonth < 0) {
+      popupMonth = 11;
+      popupYear = popupYear - 1;
+    }
+    drawPopup();
+  });
+
+  document.getElementById("popup-next").addEventListener("click", function () {
+    popupMonth = popupMonth + 1;
+    if (popupMonth > 11) {
+      popupMonth = 0;
+      popupYear = popupYear + 1;
+    }
+    drawPopup();
+  });
+
+
+  /* ----- Step 5: the "Check your booking" list ----- */
   function makeCheckList() {
     const event = allEvents[eventSelect.value];
     const email = document.getElementById("email").value.trim();
@@ -508,11 +626,15 @@ if (bookingForm) {
 
       div.querySelector("button").addEventListener("click", function () {
         goToStep(row[2]);
+        document.querySelector("#step-" + currentStep + " h2").focus();
       });
 
       checkList.appendChild(div);
     });
   }
+
+
+  /* ----- Moving between steps ----- */
 
   // Shows one step and hides the others
   function goToStep(stepNumber) {
@@ -540,7 +662,7 @@ if (bookingForm) {
       nextButton.textContent = "Continue";
     }
 
-    if (stepNumber === 2) { makeDateChoices(); }
+    if (stepNumber === 2) { setUpDateStep(); }
     if (stepNumber === 5) { makeCheckList(); }
   }
 
@@ -554,11 +676,6 @@ if (bookingForm) {
     showErrorSummary(bookingForm, errors);
     if (errors.length > 0) {
       return;   // stop here until the problems are fixed
-    }
-
-    // Remember the date picked in step 2
-    if (currentStep === 2) {
-      chosenDate = bookingForm.querySelector("input[name='date']:checked").value;
     }
 
     if (currentStep < totalSteps) {
