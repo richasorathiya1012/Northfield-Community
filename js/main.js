@@ -75,7 +75,11 @@ if (eventFilter) {
     });
 
     // This message is read out by screen readers (role="status")
-    document.getElementById("event-count").textContent = "Showing " + shown + " events";
+    if (shown === 1) {
+      document.getElementById("event-count").textContent = "Showing 1 event";
+    } else {
+      document.getElementById("event-count").textContent = "Showing " + shown + " events";
+    }
   });
 }
 
@@ -123,7 +127,13 @@ function checkForm(area) {
     }
 
     if (isEmpty || badEmail) {
-      errors.push({ id: item.id, message: message });
+      // The error link jumps to this id. For a group of radio buttons,
+      // jump to the first radio button so the keyboard lands on it.
+      let jumpTo = item.id;
+      if (item.tagName === "FIELDSET") {
+        jumpTo = item.querySelector("input").id;
+      }
+      errors.push({ id: jumpTo, message: message });
 
       // Put the message just above the field
       const box = item.closest(".field") || item;
@@ -330,16 +340,21 @@ if (calendarDays) {
 
     const todaysEvents = eventsOnDate(date);
 
-    // The day number, then a coloured label for each event
-    let html = '<span class="day-number">' + date.getDate() + "</span>";
+    // The day number, then the month and day name for screen readers only.
+    // A screen reader says e.g. "8 December, Tuesday. Cook on a budget workshop"
+    let html = '<span class="day-number">' + date.getDate() + "</span>" +
+      '<span class="visually-hidden"> ' + monthNames[date.getMonth()] + ", " + dayNames[date.getDay()] + ".</span>";
+
+    // A coloured label for each event
     todaysEvents.forEach(function (number) {
       const event = allEvents[number];
       html += '<span class="cal-event ' + event.type + '">' + event.name + "</span>";
     });
-    button.innerHTML = html;
 
-    // What a screen reader says, e.g. "Tuesday 8 December 2026, 2 events"
-    button.setAttribute("aria-label", niceDate(date) + ", " + todaysEvents.length + " events");
+    if (todaysEvents.length === 0) {
+      html += '<span class="visually-hidden">No events</span>';
+    }
+    button.innerHTML = html;
 
     button.addEventListener("click", function () {
       showDay(date);
