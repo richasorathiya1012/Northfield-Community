@@ -33,6 +33,7 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="services.html">Find support</a></li>
         <li><a href="events.html">What's on</a></li>
+        <li><a href="calendar.html">Calendar</a></li>
         <li><a href="book.html" aria-current="page">Book a place</a></li>
         <li><a href="news.html">Noticeboard</a></li>
         <li><a href="contact.html">Talk to us</a></li>
@@ -47,64 +48,97 @@
       <h1 style="margin-top:1.5rem">Book a place</h1>
       <p>This takes about 2 minutes. Prefer to book by phone? Call 01632 960 123.</p>
 
+      <!-- Shows which step you are on. main.js updates it. -->
+      <ol class="progress" id="progress">
+        <li>Event</li>
+        <li>Date</li>
+        <li>Your details</li>
+        <li>Extra help</li>
+        <li>Check</li>
+      </ol>
+
       <!-- novalidate turns off the browser's own pop-ups so main.js can show clearer messages -->
-      <form class="checked-form panel" data-success="booking-done" novalidate>
+      <form class="panel" id="booking-form" novalidate>
         <div class="error-summary" tabindex="-1" role="alert" hidden></div>
 
-        <div class="field">
-          <label for="event">Which event?</label>
-          <select id="event" data-error="Choose the event you want to book">
-            <option value="">Choose an event</option>
-            <option>Mindful Mondays (online) (Monday, 6pm to 7pm)</option>
-            <option>Cook on a budget workshop (other Tuesday, 11am to 12:30pm)</option>
-            <option>Beginners' running group (Tuesday, 6:30pm to 7:30pm)</option>
-            <option>Health Walk: riverside loop (Wednesday, 10:30am to 11:30am)</option>
-            <option>Parenting Plus: managing big feelings (Wednesday, 12:30pm to 2:30pm)</option>
-            <option>Digital Buddies: get online with confidence (Thursday, 1pm to 3pm)</option>
-            <option>Sleep better workshop (other Thursday, 6pm to 7:30pm)</option>
-            <option>Seated exercise class (Friday, 11am to 12pm)</option>
-            <option>Saturday Health Walk (Saturday, 10am to 11am)</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="name">Your full name</label>
-          <input type="text" id="name" autocomplete="name" data-error="Enter your full name">
-        </div>
-
-        <div class="field">
-          <label for="phone">Phone number</label>
-          <span class="hint" id="phone-hint">We will text you a reminder the day before. For example, 07700 900 123</span>
-          <input type="tel" id="phone" autocomplete="tel" aria-describedby="phone-hint" data-error="Enter your phone number">
-        </div>
-
-        <div class="field">
-          <label for="email">Email address (optional)</label>
-          <input type="email" id="email" autocomplete="email">
-        </div>
-
-        <fieldset class="field">
-          <legend>Is there anything that would make it easier to come? (optional)</legend>
-          <div class="choice"><input type="checkbox" id="help-door"><label for="help-door">I'd like someone to meet me at the door</label></div>
-          <div class="choice"><input type="checkbox" id="help-step"><label for="help-step">Step-free access or a wheelchair space</label></div>
-          <div class="choice"><input type="checkbox" id="help-loop"><label for="help-loop">Hearing loop</label></div>
-          <div class="choice"><input type="checkbox" id="help-quiet"><label for="help-quiet">A quiet seat near the door</label></div>
-        </fieldset>
-
-        <div class="field">
-          <div class="choice">
-            <input type="checkbox" id="consent" data-error="Tick the box so we can keep your details for this booking">
-            <label for="consent">I agree RSS Hub can keep my details to manage this booking. They are deleted 3 months after the event.</label>
+        <!-- ===== Step 1 ===== -->
+        <section class="step" id="step-1">
+          <h2 tabindex="-1"><span class="step-count">Step 1 of 5</span> Which event?</h2>
+          <div class="field">
+            <label for="event">Event</label>
+            <!-- main.js adds the events to this list -->
+            <select id="event" data-error="Choose the event you want to book">
+              <option value="">Choose an event</option>
+            </select>
           </div>
-        </div>
+        </section>
 
-        <button type="submit" class="btn">Confirm booking</button>
+        <!-- ===== Step 2 ===== -->
+        <section class="step" id="step-2" hidden>
+          <h2 tabindex="-1"><span class="step-count">Step 2 of 5</span> Which date?</h2>
+          <fieldset class="field" id="date-choices" data-error="Choose a date">
+            <legend>Dates for <span id="date-event-name">this event</span></legend>
+            <!-- main.js adds a radio button for each date -->
+            <div id="date-list"></div>
+          </fieldset>
+          <p><a href="calendar.html">See all dates on the calendar</a></p>
+        </section>
+
+        <!-- ===== Step 3 ===== -->
+        <section class="step" id="step-3" hidden>
+          <h2 tabindex="-1"><span class="step-count">Step 3 of 5</span> Your details</h2>
+          <div class="field">
+            <label for="name">Your full name</label>
+            <input type="text" id="name" autocomplete="name" data-error="Enter your full name">
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <span class="hint" id="phone-hint">We will text you a reminder the day before. For example, 07700 900 123</span>
+            <input type="tel" id="phone" autocomplete="tel" aria-describedby="phone-hint" data-error="Enter your phone number">
+          </div>
+          <div class="field">
+            <label for="email">Email address (optional)</label>
+            <input type="email" id="email" autocomplete="email">
+          </div>
+        </section>
+
+        <!-- ===== Step 4 ===== -->
+        <section class="step" id="step-4" hidden>
+          <h2 tabindex="-1"><span class="step-count">Step 4 of 5</span> Anything to make it easier?</h2>
+          <fieldset class="field">
+            <legend>Tick any that would help (optional)</legend>
+            <div class="choice"><input type="checkbox" id="help-door"><label for="help-door">I'd like someone to meet me at the door</label></div>
+            <div class="choice"><input type="checkbox" id="help-step"><label for="help-step">Step-free access or a wheelchair space</label></div>
+            <div class="choice"><input type="checkbox" id="help-loop"><label for="help-loop">Hearing loop</label></div>
+            <div class="choice"><input type="checkbox" id="help-quiet"><label for="help-quiet">A quiet seat near the door</label></div>
+          </fieldset>
+          <div class="field">
+            <div class="choice">
+              <input type="checkbox" id="consent" data-error="Tick the box so we can keep your details for this booking">
+              <label for="consent">I agree RSS Hub can keep my details to manage this booking. They are deleted 3 months after the event.</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Step 5 ===== -->
+        <section class="step" id="step-5" hidden>
+          <h2 tabindex="-1"><span class="step-count">Step 5 of 5</span> Check your booking</h2>
+          <!-- main.js fills this in with your answers -->
+          <dl class="check-list" id="check-list"></dl>
+        </section>
+
+        <!-- Buttons to move between steps -->
+        <div class="step-buttons">
+          <button type="button" class="btn btn-light" id="back-btn" hidden>Back</button>
+          <button type="submit" class="btn" id="next-btn">Continue</button>
+        </div>
       </form>
 
-      <!-- Shown by main.js when the form is filled in correctly -->
+      <!-- Shown by main.js when the booking is finished -->
       <div class="success" id="booking-done" tabindex="-1" hidden>
         <h2>Booking confirmed</h2>
-        <p>Thank you. We will text you a reminder the day before.</p>
+        <p id="done-text">Thank you.</p>
+        <p>We will text you a reminder the day before.</p>
         <p>If you cannot come, please call 01632 960 123 so someone else can have your place.</p>
         <p><em>Prototype: no real booking has been made.</em></p>
       </div>
