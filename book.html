@@ -76,11 +76,36 @@
         <!-- ===== Step 2 ===== -->
         <section class="step" id="step-2" hidden>
           <h2 tabindex="-1"><span class="step-count">Step 2 of 5</span> Which date?</h2>
-          <fieldset class="field" id="date-choices" data-error="Choose a date">
-            <legend>Dates for <span id="date-event-name">this event</span></legend>
-            <!-- main.js adds a radio button for each date -->
-            <div id="date-list"></div>
-          </fieldset>
+          <div class="field">
+            <p class="label-text">Date for <span id="date-event-name">this event</span></p>
+
+            <!-- Opens and closes the calendar. main.js saves the chosen date in its "value". -->
+            <button type="button" class="date-toggle" id="date-btn" value="" aria-expanded="false" aria-controls="date-popup" data-error="Choose a date">Choose a date</button>
+
+            <!-- The drop-down calendar. main.js fills in the days. -->
+            <div class="date-popup" id="date-popup" hidden>
+              <div class="calendar-top">
+                <button type="button" class="btn btn-light" id="popup-prev">&larr;<span class="visually-hidden"> Previous month</span></button>
+                <h3 id="popup-month" aria-live="polite">Month</h3>
+                <button type="button" class="btn btn-light" id="popup-next">&rarr;<span class="visually-hidden"> Next month</span></button>
+              </div>
+              <table class="calendar mini-calendar" aria-labelledby="popup-month">
+                <thead>
+                  <tr>
+                    <th scope="col"><abbr title="Monday">Mo</abbr></th>
+                    <th scope="col"><abbr title="Tuesday">Tu</abbr></th>
+                    <th scope="col"><abbr title="Wednesday">We</abbr></th>
+                    <th scope="col"><abbr title="Thursday">Th</abbr></th>
+                    <th scope="col"><abbr title="Friday">Fr</abbr></th>
+                    <th scope="col"><abbr title="Saturday">Sa</abbr></th>
+                    <th scope="col"><abbr title="Sunday">Su</abbr></th>
+                  </tr>
+                </thead>
+                <tbody id="popup-days"></tbody>
+              </table>
+              <p class="hint"><span class="key"></span> Highlighted dates can be booked.</p>
+            </div>
+          </div>
           <p><a href="calendar.html">See all dates on the calendar</a></p>
         </section>
 
