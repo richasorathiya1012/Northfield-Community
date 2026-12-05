@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendar – Northfield Wellbeing Hub</title>
+  <meta name="description" content="A calendar of every event at RSS Hub.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Lets keyboard users jump past the menu -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Top bar: phone number and reading settings ===== -->
+  <div class="top-bar">
+    <div class="container">
+      <p>Talk to a person: <a href="tel:01632960123"><strong>01632 960 123</strong></a>, weekdays 9am to 5pm</p>
+      <div>
+        <button type="button" class="setting-btn" id="big-text-btn" aria-pressed="false">Bigger text</button>
+        <button type="button" class="setting-btn" id="contrast-btn" aria-pressed="false">High contrast</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Header: logo and menu ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">RSS Hub <span>Northfield Community Wellbeing Hub</span></a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    </div>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Find support</a></li>
+        <li><a href="events.html">What's on</a></li>
+        <li><a href="calendar.html" aria-current="page">Calendar</a></li>
+        <li><a href="book.html">Book a place</a></li>
+        <li><a href="news.html">Noticeboard</a></li>
+        <li><a href="contact.html">Talk to us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== Main content: different on every page ===== -->
+  <main id="main">
+
+    <div class="container">
+      <h1 style="margin-top:1.5rem">Calendar</h1>
+      <p>See every event on a calendar. Choose a day to see what is on and book a place.</p>
+
+      <div class="calendar-top">
+        <button type="button" class="btn btn-light" id="prev-month">&larr; Previous<span class="visually-hidden"> month</span></button>
+        <h2 id="month-title" aria-live="polite">Month</h2>
+        <button type="button" class="btn btn-light" id="next-month">Next<span class="visually-hidden"> month</span> &rarr;</button>
+      </div>
+
+      <!-- main.js fills in the days of the month -->
+      <table class="calendar" aria-labelledby="month-title">
+        <thead>
+          <tr>
+            <th scope="col"><abbr title="Monday">Mon</abbr></th>
+            <th scope="col"><abbr title="Tuesday">Tue</abbr></th>
+            <th scope="col"><abbr title="Wednesday">Wed</abbr></th>
+            <th scope="col"><abbr title="Thursday">Thu</abbr></th>
+            <th scope="col"><abbr title="Friday">Fri</abbr></th>
+            <th scope="col"><abbr title="Saturday">Sat</abbr></th>
+            <th scope="col"><abbr title="Sunday">Sun</abbr></th>
+          </tr>
+        </thead>
+        <tbody id="calendar-days"></tbody>
+      </table>
+
+      <!-- main.js shows the events for the day you click here -->
+      <section class="panel day-panel" id="day-panel" aria-labelledby="day-title" tabindex="-1">
+        <h2 id="day-title">Choose a day</h2>
+        <ul class="day-list" id="day-list">
+          <li>Click a day on the calendar to see what is on.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ===== Urgent help: the same on every page ===== -->
+    <aside class="container" aria-labelledby="help-title">
+      <div class="help-now">
+        <h2 id="help-title">Need help now?</h2>
+        <ul>
+          <li>If a life is at risk, call <strong>999</strong>.</li>
+          <li>Urgent but not an emergency: call <strong>NHS 111</strong> and choose the mental health option.</li>
+          <li>To talk any time, day or night: Samaritans, free on <strong>116 123</strong>.</li>
+        </ul>
+        <p>RSS Hub is not an emergency service.</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h2>Visit RSS Hub</h2>
+        <p>12 Market Street, Northfield NF1 2AB<br>Monday to Friday, 9am to 5pm<br>Saturday, 10am to 1pm</p>
+      </section>
+      <section>
+        <h2>Get in touch</h2>
+        <p>Phone: <a href="tel:01632960123">01632 960 123</a><br>Text relay: 18001 01632 960 123<br>Email: <a href="mailto:rsshub@northfield-hub.example">rsshub@northfield-hub.example</a></p>
+      </section>
+      <section>
+        <h2>About this website</h2>
+        <p>Student prototype. RSS Hub, its services, people and phone numbers are made up, and nothing you type is sent anywhere.</p>
+      </section>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
