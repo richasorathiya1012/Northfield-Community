@@ -12,7 +12,7 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ===== Top bar: phone number and reading settings ===== -->
-  <div class="top-bar">
+  <div class="top-bar" role="region" aria-label="Phone number and reading settings">
     <div class="container">
       <p>Talk to a person: <a href="tel:01632960123"><strong>01632 960 123</strong></a>, weekdays 9am to 5pm</p>
       <div>
@@ -47,6 +47,11 @@
     <div class="container">
       <h1 style="margin-top:1.5rem">Calendar</h1>
       <p>See every event on a calendar. Choose a day to see what is on and book a place.</p>
+
+      <!-- Only shown if JavaScript is turned off -->
+      <noscript>
+        <p class="panel"><strong>The calendar needs JavaScript.</strong> You can still see every event on the <a href="events.html">What's on</a> page.</p>
+      </noscript>
 
       <div class="calendar-top">
         <button type="button" class="btn btn-light" id="prev-month">&larr; Previous<span class="visually-hidden"> month</span></button>
