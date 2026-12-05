@@ -609,8 +609,11 @@ html.high-contrast .story { border: 2px solid #fff; }
 
 
 /* ---------- 17. Calendar page ---------- */
+/* On phones the month name goes on its own line above the buttons,
+   so everything fits on a small screen */
 .calendar-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
@@ -618,6 +621,8 @@ html.high-contrast .story { border: 2px solid #fff; }
 .calendar-top h2 {
   margin: 0;
   text-align: center;
+  width: 100%;
+  order: -1;      /* puts the month name first */
 }
 
 .calendar {
@@ -694,11 +699,13 @@ html.high-contrast .story { border: 2px solid #fff; }
   border-radius: 3px;
   font-size: 0;
 }
-.cal-event.mind   { background: #7a5cc7; }
-.cal-event.move   { background: #3a8b45; }
-.cal-event.family { background: #3a72c4; }
-.cal-event.older  { background: #c47a2c; }
-.cal-event.money  { background: #c4486f; }
+/* Darker than the service card colours, so the small white text
+   passes WCAG colour contrast (at least 4.5 to 1) */
+.cal-event.mind   { background: #5b3fa8; }
+.cal-event.move   { background: #2e6b37; }
+.cal-event.family { background: #2c5ea8; }
+.cal-event.older  { background: #8a4f12; }
+.cal-event.money  { background: #a3325a; }
 
 /* The list of events under the calendar */
 .day-list {
@@ -736,6 +743,11 @@ html.high-contrast .day-btn:hover { background: #333333; }
   .day-btn {
     height: 6.5rem;
   }
+  /* Bigger screens: month name back in the middle, between the buttons */
+  .calendar-top h2 {
+    width: auto;
+    order: 0;
+  }
 }
 
 
@@ -772,7 +784,7 @@ html.high-contrast .day-btn:hover { background: #333333; }
 .date-popup {
   max-width: 24rem;
   margin-top: 0.5rem;
-  padding: 1rem;
+  padding: 0.75rem;
   background: var(--white);
   border: 2px solid var(--ink);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
@@ -851,4 +863,5 @@ html.high-contrast .key {
 html.high-contrast .pick-day.selected {
   color: #000000;
 }
+
 
