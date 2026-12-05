@@ -12,7 +12,7 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ===== Top bar: phone number and reading settings ===== -->
-  <div class="top-bar">
+  <div class="top-bar" role="region" aria-label="Phone number and reading settings">
     <div class="container">
       <p>Talk to a person: <a href="tel:01632960123"><strong>01632 960 123</strong></a>, weekdays 9am to 5pm</p>
       <div>
@@ -47,6 +47,11 @@
     <div class="container" style="max-width:48rem">
       <h1 style="margin-top:1.5rem">Book a place</h1>
       <p>This takes about 2 minutes. Prefer to book by phone? Call 01632 960 123.</p>
+
+      <!-- Only shown if JavaScript is turned off -->
+      <noscript>
+        <p class="panel"><strong>The booking form needs JavaScript.</strong> Please call 01632 960 123 to book, or turn JavaScript on.</p>
+      </noscript>
 
       <!-- Shows which step you are on. main.js updates it. -->
       <ol class="progress" id="progress">
