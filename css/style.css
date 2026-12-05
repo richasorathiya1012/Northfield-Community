@@ -474,8 +474,12 @@ html.high-contrast {
   --white: #000000;
   --cork: #000000;
   --cork-dark: #ffffff;
-  --mind: #000000; --move: #000000; --family: #000000;
-  --older: #000000; --money: #000000; --notice: #000000;
+  --mind: #000000;
+  --move: #000000;
+  --family: #000000;
+  --older: #000000;
+  --money: #000000;
+  --notice: #000000;
   --red: #ff9b9b;        /* lighter red and green so they show up on black */
   --green: #9bffb8;
 }
@@ -501,7 +505,8 @@ html.high-contrast .story { border: 2px solid #fff; }
   .main-nav { display: block; }
   .main-nav ul {
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;       /* lets the menu go onto two lines if it needs to */
+    gap: 0 1.5rem;
     max-width: 70rem;
     margin: 0 auto;
     padding: 0 1.25rem;
@@ -517,4 +522,218 @@ html.high-contrast .story { border: 2px solid #fff; }
 /* Respect people who have asked their device for less movement */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
+}
+
+
+/* ---------- 16. Booking steps (Book a place page) ---------- */
+
+/* The progress bar: Event > Date > Your details > Extra help > Check */
+.progress {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 1rem;
+}
+.progress li {
+  padding: 0.2rem 0.8rem;
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  background: var(--white);
+}
+/* Steps you have finished get a tick */
+.progress li.done::before {
+  content: "✓ ";
+}
+/* The step you are on now */
+.progress li[aria-current="step"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--white);
+  font-weight: 700;
+}
+
+/* "Step 1 of 5" above each heading */
+.step-count {
+  display: block;
+  font-size: 1rem;
+  color: var(--grey);
+}
+
+.step-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+/* A white button with a blue border, for "Back" and "Previous" */
+.btn-light {
+  background: var(--white);
+  color: var(--blue);
+}
+.btn-light:hover {
+  background: var(--page);
+}
+
+/* The "Check your booking" list */
+.check-list div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #c9cfdb;
+}
+.check-list dt {
+  font-weight: 700;
+  width: 100%;
+}
+.check-list dd {
+  margin: 0;
+  flex: 1;           /* the answer takes up the spare space */
+}
+.check-list dd:last-child {
+  flex: none;        /* the "Change" button stays small, on the right */
+}
+
+/* A button that looks like a link */
+.link-btn {
+  font: inherit;
+  color: var(--blue);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+
+/* ---------- 17. Calendar page ---------- */
+.calendar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.calendar-top h2 {
+  margin: 0;
+  text-align: center;
+}
+
+.calendar {
+  width: 100%;
+  table-layout: fixed;       /* makes all 7 columns the same width */
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  background: var(--white);
+}
+.calendar th {
+  padding: 0.3rem 0;
+  font-size: 1rem;
+}
+.calendar abbr {
+  text-decoration: none;
+}
+.calendar td {
+  border: 1px solid #c9cfdb;
+  height: 4rem;
+  padding: 0;
+  vertical-align: top;
+}
+
+/* Each day is a button you can click */
+.day-btn {
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+  border: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 4rem;
+  padding: 0.3rem;
+  text-align: left;
+  cursor: pointer;
+  /* Buttons put their content in the middle. These 3 lines put it at the top. */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.day-btn:hover {
+  background: var(--notice);
+}
+.day-number {
+  display: block;
+  font-weight: 700;
+}
+/* Days that have already gone */
+.day-btn.past {
+  color: var(--grey);
+  background: var(--page);
+}
+/* Today: a blue circle round the number */
+.day-btn.today .day-number {
+  background: var(--blue);
+  color: var(--white);
+  border-radius: 50%;
+  width: 1.8rem;
+  text-align: center;
+  align-self: flex-start;   /* stops the circle stretching across the box */
+}
+/* The day you clicked */
+.day-btn.selected {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+
+/* The events on each day.
+   On phones they are thin coloured lines (the text is hidden). */
+.cal-event {
+  display: block;
+  height: 6px;
+  margin-top: 3px;
+  border-radius: 3px;
+  font-size: 0;
+}
+.cal-event.mind   { background: #7a5cc7; }
+.cal-event.move   { background: #3a8b45; }
+.cal-event.family { background: #3a72c4; }
+.cal-event.older  { background: #c47a2c; }
+.cal-event.money  { background: #c4486f; }
+
+/* The list of events under the calendar */
+.day-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.day-list li {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.day-list p {
+  margin: 0 0 0.3rem;
+}
+
+/* High contrast versions */
+html.high-contrast .cal-event { background: #ffffff; color: #000; }
+html.high-contrast .day-list li { border: 2px solid #fff; }
+html.high-contrast .day-btn:hover { background: #333333; }
+
+/* On tablets and bigger: show the event names in the calendar */
+@media (min-width: 40em) {
+  .cal-event {
+    height: auto;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    padding: 0 4px;
+    color: #ffffff;
+    white-space: nowrap;       /* keep each name on one line... */
+    overflow: hidden;
+    text-overflow: ellipsis;   /* ...and add "..." if it is too long */
+  }
+  .calendar td,
+  .day-btn {
+    height: 6.5rem;
+  }
 }
